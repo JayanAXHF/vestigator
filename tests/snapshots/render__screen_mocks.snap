@@ -1,0 +1,44 @@
+---
+source: tests/render.rs
+expression: text
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 planner  4 habits  5 questions  6 revision  7 mocks  8 mistakes  9 stats
+
+ Mock tests
+
+ ▌                        ▌                        ▌                        ▌                        ▌
+ ▌ 2                      ▌ 64%                    ▌ 66%                    ▌ +5                     ▌ 76%
+ ▌ tests                  ▌ average                ▌ best                   ▌ trend vs last 3        ▌ accuracy
+ ▌                        ▌                        ▌                        ▌                        ▌
+
+ ▌2026-12-14  AITS 4                   199/300    66%        SCORE %   ━ score  ━ target
+  2026-12-07  AITS 3                   183/300    61%        100│
+                                                                │
+                                                                │
+                                                                │
+                                                                │
+                                                                │
+                                                                │
+                                                                │
+                                                                │
+                                                                │⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⢀⣀⣀⣀⣀⣀
+                                                                │                ⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡠⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠔⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁
+                                                                │⠒⠒⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉
+                                                                │
+                                                                │
+                                                             50 │
+                                                                │
+                                                                │
+                                                                │
+                                                                │
+                                                                │
+ ▌                                                              │
+ ▌ AITS 4   target 200                                          │
+ ▌ Physics       ━━━━━━━━━─── 72/100  83% acc (19/23)           │
+ ▌ Chemistry     ━━━━━━━━──── 66/100  77% acc (17/22)           │
+ ▌ Mathematics   ━━━━━━━───── 61/100  76% acc (16/21)           │
+ ▌                                                              │
+ ▌                                                              │
+ ▌                                                              │
+ ▌                                                           0  │
+ MOCKS   a add mock  s add score  m log mistake  x delete   :score <subject> <got>/<max> att:N cor:N           30m today  ·  D-38

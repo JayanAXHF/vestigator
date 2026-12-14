@@ -1,0 +1,44 @@
+---
+source: tests/render.rs
+expression: text
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 planner  4 habits  5 questions  6 revision  7 mocks  8 mistakes  9 stats
+
+ ▜▛▙     ▟▀▙ ▟▀▙
+ ▐▌▐▌▄▄▄  ▄▛ ▜▄▛                     JEE 2027
+ ▐▌▟▘    ▄ █ █ █                     22 Jan 2027  ·  5 Sundays and 38 sleeps left
+ ▀▀▘     ▝▀▘ ▝▀▘                     Losing 2h a day costs 76h before the exam.
+
+
+ ▌                        ▌                        ▌                        ▌                        ▌
+ ▌ 30m                    ▌ 0/3                    ▌ 35/50                  ▌ 1%                     ▌ 0
+ ▌ studied · 3d streak    ▌ tasks today            ▌ questions              ▌ syllabus · 0/80 ch     ▌ revisions due
+ ▌                        ▌                        ▌                        ▌                        ▌
+
+ TODAY'S TASKS                                          HABITS                                REVISE TODAY
+ 1 overdue                                              ● Sleep by 11                         Nothing due.
+ ☐ 09:00-10:00 Kinematics DPP 3                         ○ Water 5/8
+ ☐ Mock analysis                                                                              3 mistakes logged this week
+ ☐ Formula sheet
+
+
+
+
+
+
+
+
+
+
+
+
+
+ STUDY TIME   49h 32m in the last 30 days
+ Mon ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ◆
+ Wed ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ Fri ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ Sun ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ TODAY   a add task  + question  t planner  h habits  r revision  ? help  : command                            30m today  ·  D-38

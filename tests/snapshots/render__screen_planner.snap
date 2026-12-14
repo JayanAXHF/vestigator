@@ -1,0 +1,44 @@
+---
+source: tests/render.rs
+expression: text
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 planner  4 habits  5 questions  6 revision  7 mocks  8 mistakes  9 stats
+
+ Week of 14 Dec   0/7 done   ────────────────   1h 45m planned
+
+  OVERDUE
+ ▌  ☐ Organic named reactions                                                                                         2026-12-12
+  Mon 14 Dec
+      nothing planned
+  Tue 15 Dec  today   0/3
+    ☐ Kinematics DPP 3                                                                         Kinematics  09:00-10:00  ~1h 00m
+    ☐ Mock analysis                                                                                                        ~45m
+    ☐ Formula sheet                                                                                                            ↻
+  Wed 16 Dec   0/2
+    ☐ Formula sheet                                                                                                            ↻
+    ☐ Revise optics
+  Thu 17 Dec   0/1
+    ☐ Formula sheet                                                                                                            ↻
+  Fri 18 Dec   0/1
+    ☐ Formula sheet                                                                                                            ↻
+  Sat 19 Dec
+      nothing planned
+  Sun 20 Dec
+      nothing planned
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ PLANNER   space status  a add  b subtask  e edit  s time  </> move day  x del  [/] week  T today  v month     30m today  ·  D-38

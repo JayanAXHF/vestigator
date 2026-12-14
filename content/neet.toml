@@ -1,0 +1,380 @@
+id = "neet"
+name = "NEET UG (PCB)"
+description = "Physics by NCERT Class 11 and 12 chapters, Chemistry by the units of the NMC NEET UG syllabus, Biology by NCERT chapters grouped into NEET units."
+
+[[subject]]
+key = "phy"
+name = "Physics"
+
+[[subject.unit]]
+name = "Class 11"
+
+[[subject.unit.chapter]]
+key = "units-and-measurements"
+name = "Units and Measurements"
+
+[[subject.unit.chapter]]
+key = "motion-in-a-straight-line"
+name = "Motion in a Straight Line"
+
+[[subject.unit.chapter]]
+key = "motion-in-a-plane"
+name = "Motion in a Plane"
+
+[[subject.unit.chapter]]
+key = "laws-of-motion"
+name = "Laws of Motion"
+
+[[subject.unit.chapter]]
+key = "work-energy-and-power"
+name = "Work, Energy and Power"
+
+[[subject.unit.chapter]]
+key = "system-of-particles-and-rotational-motion"
+name = "System of Particles and Rotational Motion"
+
+[[subject.unit.chapter]]
+key = "gravitation"
+name = "Gravitation"
+
+[[subject.unit.chapter]]
+key = "mechanical-properties-of-solids"
+name = "Mechanical Properties of Solids"
+
+[[subject.unit.chapter]]
+key = "mechanical-properties-of-fluids"
+name = "Mechanical Properties of Fluids"
+
+[[subject.unit.chapter]]
+key = "thermal-properties-of-matter"
+name = "Thermal Properties of Matter"
+
+[[subject.unit.chapter]]
+key = "thermodynamics"
+name = "Thermodynamics"
+
+[[subject.unit.chapter]]
+key = "kinetic-theory"
+name = "Kinetic Theory"
+
+[[subject.unit.chapter]]
+key = "oscillations"
+name = "Oscillations"
+
+[[subject.unit.chapter]]
+key = "waves"
+name = "Waves"
+
+[[subject.unit]]
+name = "Class 12"
+
+[[subject.unit.chapter]]
+key = "electric-charges-and-fields"
+name = "Electric Charges and Fields"
+
+[[subject.unit.chapter]]
+key = "electrostatic-potential-and-capacitance"
+name = "Electrostatic Potential and Capacitance"
+
+[[subject.unit.chapter]]
+key = "current-electricity"
+name = "Current Electricity"
+
+[[subject.unit.chapter]]
+key = "moving-charges-and-magnetism"
+name = "Moving Charges and Magnetism"
+
+[[subject.unit.chapter]]
+key = "magnetism-and-matter"
+name = "Magnetism and Matter"
+
+[[subject.unit.chapter]]
+key = "electromagnetic-induction"
+name = "Electromagnetic Induction"
+
+[[subject.unit.chapter]]
+key = "alternating-current"
+name = "Alternating Current"
+
+[[subject.unit.chapter]]
+key = "electromagnetic-waves"
+name = "Electromagnetic Waves"
+
+[[subject.unit.chapter]]
+key = "ray-optics-and-optical-instruments"
+name = "Ray Optics and Optical Instruments"
+
+[[subject.unit.chapter]]
+key = "wave-optics"
+name = "Wave Optics"
+
+[[subject.unit.chapter]]
+key = "dual-nature-of-radiation-and-matter"
+name = "Dual Nature of Radiation and Matter"
+
+[[subject.unit.chapter]]
+key = "atoms"
+name = "Atoms"
+
+[[subject.unit.chapter]]
+key = "nuclei"
+name = "Nuclei"
+
+[[subject.unit.chapter]]
+key = "semiconductor-electronics-materials-devices-and-simple-circuits"
+name = "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+
+[[subject]]
+key = "chem"
+name = "Chemistry"
+
+[[subject.unit]]
+name = "Physical Chemistry"
+
+[[subject.unit.chapter]]
+key = "some-basic-concepts-of-chemistry"
+name = "Some Basic Concepts of Chemistry"
+
+[[subject.unit.chapter]]
+key = "atomic-structure"
+name = "Atomic Structure"
+
+[[subject.unit.chapter]]
+key = "chemical-thermodynamics"
+name = "Chemical Thermodynamics"
+
+[[subject.unit.chapter]]
+key = "solutions"
+name = "Solutions"
+
+[[subject.unit.chapter]]
+key = "equilibrium"
+name = "Equilibrium"
+
+[[subject.unit.chapter]]
+key = "redox-reactions-and-electrochemistry"
+name = "Redox Reactions and Electrochemistry"
+
+[[subject.unit.chapter]]
+key = "chemical-kinetics"
+name = "Chemical Kinetics"
+
+[[subject.unit]]
+name = "Inorganic Chemistry"
+
+[[subject.unit.chapter]]
+key = "classification-of-elements-and-periodicity-in-properties"
+name = "Classification of Elements and Periodicity in Properties"
+
+[[subject.unit.chapter]]
+key = "chemical-bonding-and-molecular-structure"
+name = "Chemical Bonding and Molecular Structure"
+
+[[subject.unit.chapter]]
+key = "p-block-elements"
+name = "p-Block Elements"
+
+[[subject.unit.chapter]]
+key = "d-and-f-block-elements"
+name = "d- and f-Block Elements"
+
+[[subject.unit.chapter]]
+key = "coordination-compounds"
+name = "Coordination Compounds"
+
+[[subject.unit]]
+name = "Organic Chemistry"
+
+[[subject.unit.chapter]]
+key = "purification-and-characterisation-of-organic-compounds"
+name = "Purification and Characterisation of Organic Compounds"
+
+[[subject.unit.chapter]]
+key = "some-basic-principles-of-organic-chemistry"
+name = "Some Basic Principles of Organic Chemistry"
+
+[[subject.unit.chapter]]
+key = "hydrocarbons"
+name = "Hydrocarbons"
+
+[[subject.unit.chapter]]
+key = "organic-compounds-containing-halogens"
+name = "Organic Compounds Containing Halogens"
+
+[[subject.unit.chapter]]
+key = "organic-compounds-containing-oxygen"
+name = "Organic Compounds Containing Oxygen"
+
+[[subject.unit.chapter]]
+key = "organic-compounds-containing-nitrogen"
+name = "Organic Compounds Containing Nitrogen"
+
+[[subject.unit.chapter]]
+key = "biomolecules"
+name = "Biomolecules"
+
+[[subject.unit.chapter]]
+key = "principles-related-to-practical-chemistry"
+name = "Principles Related to Practical Chemistry"
+
+[[subject]]
+key = "bio"
+name = "Biology"
+
+[[subject.unit]]
+name = "Diversity in the Living World"
+
+[[subject.unit.chapter]]
+key = "the-living-world"
+name = "The Living World"
+
+[[subject.unit.chapter]]
+key = "biological-classification"
+name = "Biological Classification"
+
+[[subject.unit.chapter]]
+key = "plant-kingdom"
+name = "Plant Kingdom"
+
+[[subject.unit.chapter]]
+key = "animal-kingdom"
+name = "Animal Kingdom"
+
+[[subject.unit]]
+name = "Structural Organisation in Plants and Animals"
+
+[[subject.unit.chapter]]
+key = "morphology-of-flowering-plants"
+name = "Morphology of Flowering Plants"
+
+[[subject.unit.chapter]]
+key = "anatomy-of-flowering-plants"
+name = "Anatomy of Flowering Plants"
+
+[[subject.unit.chapter]]
+key = "structural-organisation-in-animals"
+name = "Structural Organisation in Animals"
+
+[[subject.unit]]
+name = "Cell Structure and Function"
+
+[[subject.unit.chapter]]
+key = "cell-the-unit-of-life"
+name = "Cell: The Unit of Life"
+
+[[subject.unit.chapter]]
+key = "biomolecules"
+name = "Biomolecules"
+
+[[subject.unit.chapter]]
+key = "cell-cycle-and-cell-division"
+name = "Cell Cycle and Cell Division"
+
+[[subject.unit]]
+name = "Plant Physiology"
+
+[[subject.unit.chapter]]
+key = "photosynthesis-in-higher-plants"
+name = "Photosynthesis in Higher Plants"
+
+[[subject.unit.chapter]]
+key = "respiration-in-plants"
+name = "Respiration in Plants"
+
+[[subject.unit.chapter]]
+key = "plant-growth-and-development"
+name = "Plant Growth and Development"
+
+[[subject.unit]]
+name = "Human Physiology"
+
+[[subject.unit.chapter]]
+key = "breathing-and-exchange-of-gases"
+name = "Breathing and Exchange of Gases"
+
+[[subject.unit.chapter]]
+key = "body-fluids-and-circulation"
+name = "Body Fluids and Circulation"
+
+[[subject.unit.chapter]]
+key = "excretory-products-and-their-elimination"
+name = "Excretory Products and their Elimination"
+
+[[subject.unit.chapter]]
+key = "locomotion-and-movement"
+name = "Locomotion and Movement"
+
+[[subject.unit.chapter]]
+key = "neural-control-and-coordination"
+name = "Neural Control and Coordination"
+
+[[subject.unit.chapter]]
+key = "chemical-coordination-and-integration"
+name = "Chemical Coordination and Integration"
+
+[[subject.unit]]
+name = "Reproduction"
+
+[[subject.unit.chapter]]
+key = "sexual-reproduction-in-flowering-plants"
+name = "Sexual Reproduction in Flowering Plants"
+
+[[subject.unit.chapter]]
+key = "human-reproduction"
+name = "Human Reproduction"
+
+[[subject.unit.chapter]]
+key = "reproductive-health"
+name = "Reproductive Health"
+
+[[subject.unit]]
+name = "Genetics and Evolution"
+
+[[subject.unit.chapter]]
+key = "principles-of-inheritance-and-variation"
+name = "Principles of Inheritance and Variation"
+
+[[subject.unit.chapter]]
+key = "molecular-basis-of-inheritance"
+name = "Molecular Basis of Inheritance"
+
+[[subject.unit.chapter]]
+key = "evolution"
+name = "Evolution"
+
+[[subject.unit]]
+name = "Biology and Human Welfare"
+
+[[subject.unit.chapter]]
+key = "human-health-and-disease"
+name = "Human Health and Disease"
+
+[[subject.unit.chapter]]
+key = "microbes-in-human-welfare"
+name = "Microbes in Human Welfare"
+
+[[subject.unit]]
+name = "Biotechnology"
+
+[[subject.unit.chapter]]
+key = "biotechnology-principles-and-processes"
+name = "Biotechnology: Principles and Processes"
+
+[[subject.unit.chapter]]
+key = "biotechnology-and-its-applications"
+name = "Biotechnology and its Applications"
+
+[[subject.unit]]
+name = "Ecology"
+
+[[subject.unit.chapter]]
+key = "organisms-and-populations"
+name = "Organisms and Populations"
+
+[[subject.unit.chapter]]
+key = "ecosystem"
+name = "Ecosystem"
+
+[[subject.unit.chapter]]
+key = "biodiversity-and-conservation"
+name = "Biodiversity and Conservation"

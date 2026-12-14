@@ -1,0 +1,44 @@
+---
+source: tests/render.rs
+expression: text
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 planner  4 habits  5 questions  6 revision  7 mocks  8 mistakes  9 stats
+
+ JEE 2027   0/80 chapters done   ──────────────────────── 1%
+ L lectures · P practice · R revision    ○ to do  ◔ doing  ◑ done  ● mastered
+
+ ▌▾ Physics                                   54h 22m    0/29  ────────────   2%   ▌
+    ▾ Mechanics                               54h 22m    0/7   ━───────────  10%   ▌ Physics › Mechanics
+        C Units and Measurements                          L● P○ R○ ━━━─────  33%   ▌ Laws of Motion
+        A Kinematics                             30h 09m  L◔ P◔ R○ ━━──────  22%   ▌ phy/laws-of-motion
+ ▌      A Laws of Motion                         24h 13m  L○ P○ R◔ ━───────  11%   ▌
+        A Work, Energy and Power                          L○ P○ R○ ────────   0%   ▌ Priority A  high weightage, must do
+        B Centre of Mass and Collisions                   L○ P○ R○ ────────   0%   ▌ Status   doing
+        A Rotational Motion                               L○ P○ R○ ────────   0%   ▌
+        B Gravitation                                     L○ P○ R○ ────────   0%   ▌ 1 lectures ────────────  to do
+    ▾ Properties of Matter and Heat                      0/5   ────────────   0%   ▌ 2 practice ────────────  to do
+        C Mechanical Properties of Solids                 L○ P○ R○ ────────   0%   ▌ 3 revision ━━━━────────  doing
+        B Mechanical Properties of Fluids                 L○ P○ R○ ────────   0%   ▌
+        B Thermal Properties of Matter                    L○ P○ R○ ────────   0%   ▌ Time     24h 13m
+        A Thermodynamics                                  L○ P○ R○ ────────   0%   ▌ Revise   2026-12-16 · step 1/5
+        B Kinetic Theory of Gases                         L○ P○ R○ ────────   0%   ▌
+    ▾ Oscillations and Waves                             0/2   ────────────   0%   ▌
+        B Oscillations                                    L○ P○ R○ ────────   0%   ▌
+        B Waves                                           L○ P○ R○ ────────   0%   ▌
+    ▾ Electricity and Magnetism                          0/8   ────────────   0%   ▌
+        A Electrostatics                                  L○ P○ R○ ────────   0%   ▌
+        B Capacitance                                     L○ P○ R○ ────────   0%   ▌
+        A Current Electricity                             L○ P○ R○ ────────   0%   ▌
+        A Magnetic Effects of Current                     L○ P○ R○ ────────   0%   ▌
+        C Magnetism and Matter                            L○ P○ R○ ────────   0%   ▌
+        A Electromagnetic Induction                       L○ P○ R○ ────────   0%   ▌
+        B Alternating Current                             L○ P○ R○ ────────   0%   ▌
+        C Electromagnetic Waves                           L○ P○ R○ ────────   0%   ▌
+    ▾ Optics                                             0/2   ────────────   0%   ▌
+        A Ray Optics                                      L○ P○ R○ ────────   0%   ▌
+        B Wave Optics                                     L○ P○ R○ ────────   0%   ▌
+    ▾ Modern Physics                                     0/4   ────────────   0%   ▌
+        A Dual Nature of Matter and Radiation             L○ P○ R○ ────────   0%   ▌
+        B Atoms                                           L○ P○ R○ ────────   0%   ▌
+        B Nuclei                                          L○ P○ R○ ────────   0%   ▌
+ SYLLABUS   1/2/3 tracks  p priority  s time  S resume  r revise  t task  m mistake  a add  e rename  x del  / 30m today  ·  D-38

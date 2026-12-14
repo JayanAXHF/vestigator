@@ -2,5 +2,28 @@
 name = "vestigator"
 version = "0.1.0"
 edition = "2024"
+description = "An all-in-one terminal study tracker: syllabus, planner, habits, questions, revision, mocks and mistakes, timed with portside"
+license = "Unlicense OR MIT"
+authors = ["JayanAXHF"]
+keywords = ["tui", "study", "productivity", "ratatui", "jee"]
+categories = ["command-line-utilities"]
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.29.0"
+directories = "6.0.0"
+ratatui = { version = "0.30.2", features = ["serde"] }
+rusqlite = { version = "0.40.1", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2.0.19"
+time = { version = "0.3.55", features = ["local-offset", "macros", "formatting", "parsing"] }
+toml = "0.8"
+tui-big-text = "0.8.8"
+
+[dev-dependencies]
+insta = "1"
+
+[[bin]]
+name = "vestigator"
+path = "src/bin/vestigator.rs"

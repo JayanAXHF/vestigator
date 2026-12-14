@@ -1,0 +1,460 @@
+id = "jee"
+name = "JEE Main & Advanced (PCM)"
+description = "Chapters of the NTA JEE Main syllabus, split the way most coaching material does. Priorities are a rough weightage guide; change them with p."
+
+[[subject]]
+key = "phy"
+name = "Physics"
+
+[[subject.unit]]
+name = "Mechanics"
+
+[[subject.unit.chapter]]
+key = "units-and-measurements"
+name = "Units and Measurements"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "kinematics"
+name = "Kinematics"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "laws-of-motion"
+name = "Laws of Motion"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "work-energy-and-power"
+name = "Work, Energy and Power"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "centre-of-mass-and-collisions"
+name = "Centre of Mass and Collisions"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "rotational-motion"
+name = "Rotational Motion"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "gravitation"
+name = "Gravitation"
+priority = "B"
+
+[[subject.unit]]
+name = "Properties of Matter and Heat"
+
+[[subject.unit.chapter]]
+key = "mechanical-properties-of-solids"
+name = "Mechanical Properties of Solids"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "mechanical-properties-of-fluids"
+name = "Mechanical Properties of Fluids"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "thermal-properties-of-matter"
+name = "Thermal Properties of Matter"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "thermodynamics"
+name = "Thermodynamics"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "kinetic-theory-of-gases"
+name = "Kinetic Theory of Gases"
+priority = "B"
+
+[[subject.unit]]
+name = "Oscillations and Waves"
+
+[[subject.unit.chapter]]
+key = "oscillations"
+name = "Oscillations"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "waves"
+name = "Waves"
+priority = "B"
+
+[[subject.unit]]
+name = "Electricity and Magnetism"
+
+[[subject.unit.chapter]]
+key = "electrostatics"
+name = "Electrostatics"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "capacitance"
+name = "Capacitance"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "current-electricity"
+name = "Current Electricity"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "magnetic-effects-of-current"
+name = "Magnetic Effects of Current"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "magnetism-and-matter"
+name = "Magnetism and Matter"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "electromagnetic-induction"
+name = "Electromagnetic Induction"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "alternating-current"
+name = "Alternating Current"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "electromagnetic-waves"
+name = "Electromagnetic Waves"
+priority = "C"
+
+[[subject.unit]]
+name = "Optics"
+
+[[subject.unit.chapter]]
+key = "ray-optics"
+name = "Ray Optics"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "wave-optics"
+name = "Wave Optics"
+priority = "B"
+
+[[subject.unit]]
+name = "Modern Physics"
+
+[[subject.unit.chapter]]
+key = "dual-nature-of-matter-and-radiation"
+name = "Dual Nature of Matter and Radiation"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "atoms"
+name = "Atoms"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "nuclei"
+name = "Nuclei"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "semiconductor-electronics"
+name = "Semiconductor Electronics"
+priority = "B"
+
+[[subject.unit]]
+name = "Experimental Skills"
+
+[[subject.unit.chapter]]
+key = "experimental-skills"
+name = "Experimental Skills"
+priority = "C"
+
+[[subject]]
+key = "chem"
+name = "Chemistry"
+
+[[subject.unit]]
+name = "Physical Chemistry"
+
+[[subject.unit.chapter]]
+key = "some-basic-concepts-in-chemistry"
+name = "Some Basic Concepts in Chemistry"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "atomic-structure"
+name = "Atomic Structure"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "chemical-thermodynamics"
+name = "Chemical Thermodynamics"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "chemical-equilibrium"
+name = "Chemical Equilibrium"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "ionic-equilibrium"
+name = "Ionic Equilibrium"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "redox-reactions"
+name = "Redox Reactions"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "electrochemistry"
+name = "Electrochemistry"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "chemical-kinetics"
+name = "Chemical Kinetics"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "solutions"
+name = "Solutions"
+priority = "B"
+
+[[subject.unit]]
+name = "Inorganic Chemistry"
+
+[[subject.unit.chapter]]
+key = "classification-of-elements-and-periodicity"
+name = "Classification of Elements and Periodicity"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "chemical-bonding-and-molecular-structure"
+name = "Chemical Bonding and Molecular Structure"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "p-block-elements"
+name = "p-Block Elements"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "d-and-f-block-elements"
+name = "d- and f-Block Elements"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "coordination-compounds"
+name = "Coordination Compounds"
+priority = "A"
+
+[[subject.unit]]
+name = "Organic Chemistry"
+
+[[subject.unit.chapter]]
+key = "general-organic-chemistry"
+name = "General Organic Chemistry"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "isomerism"
+name = "Isomerism"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "purification-and-characterisation-of-organic-compounds"
+name = "Purification and Characterisation of Organic Compounds"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "hydrocarbons"
+name = "Hydrocarbons"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "haloalkanes-and-haloarenes"
+name = "Haloalkanes and Haloarenes"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "alcohols-phenols-and-ethers"
+name = "Alcohols, Phenols and Ethers"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "aldehydes-ketones-and-carboxylic-acids"
+name = "Aldehydes, Ketones and Carboxylic Acids"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "amines"
+name = "Amines"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "biomolecules"
+name = "Biomolecules"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "principles-related-to-practical-chemistry"
+name = "Principles Related to Practical Chemistry"
+priority = "C"
+
+[[subject]]
+key = "math"
+name = "Mathematics"
+
+[[subject.unit]]
+name = "Algebra"
+
+[[subject.unit.chapter]]
+key = "sets-and-relations"
+name = "Sets and Relations"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "complex-numbers"
+name = "Complex Numbers"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "quadratic-equations"
+name = "Quadratic Equations"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "sequences-and-series"
+name = "Sequences and Series"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "permutations-and-combinations"
+name = "Permutations and Combinations"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "binomial-theorem"
+name = "Binomial Theorem"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "matrices-and-determinants"
+name = "Matrices and Determinants"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "probability"
+name = "Probability"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "statistics"
+name = "Statistics"
+priority = "B"
+
+[[subject.unit]]
+name = "Trigonometry"
+
+[[subject.unit.chapter]]
+key = "trigonometric-ratios-and-equations"
+name = "Trigonometric Ratios and Equations"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "inverse-trigonometric-functions"
+name = "Inverse Trigonometric Functions"
+priority = "C"
+
+[[subject.unit]]
+name = "Coordinate Geometry"
+
+[[subject.unit.chapter]]
+key = "straight-lines"
+name = "Straight Lines"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "circles"
+name = "Circles"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "parabola"
+name = "Parabola"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "ellipse"
+name = "Ellipse"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "hyperbola"
+name = "Hyperbola"
+priority = "B"
+
+[[subject.unit]]
+name = "Calculus"
+
+[[subject.unit.chapter]]
+key = "functions"
+name = "Functions"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "limits"
+name = "Limits"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "continuity-and-differentiability"
+name = "Continuity and Differentiability"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "methods-of-differentiation"
+name = "Methods of Differentiation"
+priority = "C"
+
+[[subject.unit.chapter]]
+key = "application-of-derivatives"
+name = "Application of Derivatives"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "indefinite-integration"
+name = "Indefinite Integration"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "definite-integration"
+name = "Definite Integration"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "area-under-curves"
+name = "Area Under Curves"
+priority = "B"
+
+[[subject.unit.chapter]]
+key = "differential-equations"
+name = "Differential Equations"
+priority = "A"
+
+[[subject.unit]]
+name = "Vectors and 3D Geometry"
+
+[[subject.unit.chapter]]
+key = "vector-algebra"
+name = "Vector Algebra"
+priority = "A"
+
+[[subject.unit.chapter]]
+key = "three-dimensional-geometry"
+name = "Three Dimensional Geometry"
+priority = "A"

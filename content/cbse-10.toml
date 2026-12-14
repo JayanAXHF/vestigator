@@ -1,0 +1,259 @@
+id = "cbse-10"
+name = "CBSE Class 10"
+description = "Mathematics, Science and Social Science by rationalised NCERT chapters. Add languages with :subject."
+
+[[subject]]
+key = "math"
+name = "Mathematics"
+
+[[subject.unit]]
+name = "Number Systems"
+
+[[subject.unit.chapter]]
+key = "real-numbers"
+name = "Real Numbers"
+
+[[subject.unit]]
+name = "Algebra"
+
+[[subject.unit.chapter]]
+key = "polynomials"
+name = "Polynomials"
+
+[[subject.unit.chapter]]
+key = "pair-of-linear-equations-in-two-variables"
+name = "Pair of Linear Equations in Two Variables"
+
+[[subject.unit.chapter]]
+key = "quadratic-equations"
+name = "Quadratic Equations"
+
+[[subject.unit.chapter]]
+key = "arithmetic-progressions"
+name = "Arithmetic Progressions"
+
+[[subject.unit]]
+name = "Coordinate Geometry"
+
+[[subject.unit.chapter]]
+key = "coordinate-geometry"
+name = "Coordinate Geometry"
+
+[[subject.unit]]
+name = "Geometry"
+
+[[subject.unit.chapter]]
+key = "triangles"
+name = "Triangles"
+
+[[subject.unit.chapter]]
+key = "circles"
+name = "Circles"
+
+[[subject.unit]]
+name = "Trigonometry"
+
+[[subject.unit.chapter]]
+key = "introduction-to-trigonometry"
+name = "Introduction to Trigonometry"
+
+[[subject.unit.chapter]]
+key = "some-applications-of-trigonometry"
+name = "Some Applications of Trigonometry"
+
+[[subject.unit]]
+name = "Mensuration"
+
+[[subject.unit.chapter]]
+key = "areas-related-to-circles"
+name = "Areas Related to Circles"
+
+[[subject.unit.chapter]]
+key = "surface-areas-and-volumes"
+name = "Surface Areas and Volumes"
+
+[[subject.unit]]
+name = "Statistics and Probability"
+
+[[subject.unit.chapter]]
+key = "statistics"
+name = "Statistics"
+
+[[subject.unit.chapter]]
+key = "probability"
+name = "Probability"
+
+[[subject]]
+key = "sci"
+name = "Science"
+
+[[subject.unit]]
+name = "Chemical Substances"
+
+[[subject.unit.chapter]]
+key = "chemical-reactions-and-equations"
+name = "Chemical Reactions and Equations"
+
+[[subject.unit.chapter]]
+key = "acids-bases-and-salts"
+name = "Acids, Bases and Salts"
+
+[[subject.unit.chapter]]
+key = "metals-and-non-metals"
+name = "Metals and Non-metals"
+
+[[subject.unit.chapter]]
+key = "carbon-and-its-compounds"
+name = "Carbon and its Compounds"
+
+[[subject.unit]]
+name = "World of Living"
+
+[[subject.unit.chapter]]
+key = "life-processes"
+name = "Life Processes"
+
+[[subject.unit.chapter]]
+key = "control-and-coordination"
+name = "Control and Coordination"
+
+[[subject.unit.chapter]]
+key = "how-do-organisms-reproduce"
+name = "How do Organisms Reproduce?"
+
+[[subject.unit.chapter]]
+key = "heredity"
+name = "Heredity"
+
+[[subject.unit]]
+name = "Natural Phenomena"
+
+[[subject.unit.chapter]]
+key = "light-reflection-and-refraction"
+name = "Light: Reflection and Refraction"
+
+[[subject.unit.chapter]]
+key = "the-human-eye-and-the-colourful-world"
+name = "The Human Eye and the Colourful World"
+
+[[subject.unit]]
+name = "Effects of Current"
+
+[[subject.unit.chapter]]
+key = "electricity"
+name = "Electricity"
+
+[[subject.unit.chapter]]
+key = "magnetic-effects-of-electric-current"
+name = "Magnetic Effects of Electric Current"
+
+[[subject.unit]]
+name = "Natural Resources"
+
+[[subject.unit.chapter]]
+key = "our-environment"
+name = "Our Environment"
+
+[[subject]]
+key = "sst"
+name = "Social Science"
+
+[[subject.unit]]
+name = "History: India and the Contemporary World II"
+
+[[subject.unit.chapter]]
+key = "the-rise-of-nationalism-in-europe"
+name = "The Rise of Nationalism in Europe"
+
+[[subject.unit.chapter]]
+key = "nationalism-in-india"
+name = "Nationalism in India"
+
+[[subject.unit.chapter]]
+key = "the-making-of-a-global-world"
+name = "The Making of a Global World"
+
+[[subject.unit.chapter]]
+key = "the-age-of-industrialisation"
+name = "The Age of Industrialisation"
+
+[[subject.unit.chapter]]
+key = "print-culture-and-the-modern-world"
+name = "Print Culture and the Modern World"
+
+[[subject.unit]]
+name = "Geography: Contemporary India II"
+
+[[subject.unit.chapter]]
+key = "resources-and-development"
+name = "Resources and Development"
+
+[[subject.unit.chapter]]
+key = "forest-and-wildlife-resources"
+name = "Forest and Wildlife Resources"
+
+[[subject.unit.chapter]]
+key = "water-resources"
+name = "Water Resources"
+
+[[subject.unit.chapter]]
+key = "agriculture"
+name = "Agriculture"
+
+[[subject.unit.chapter]]
+key = "minerals-and-energy-resources"
+name = "Minerals and Energy Resources"
+
+[[subject.unit.chapter]]
+key = "manufacturing-industries"
+name = "Manufacturing Industries"
+
+[[subject.unit.chapter]]
+key = "lifelines-of-national-economy"
+name = "Lifelines of National Economy"
+
+[[subject.unit]]
+name = "Political Science: Democratic Politics II"
+
+[[subject.unit.chapter]]
+key = "power-sharing"
+name = "Power Sharing"
+
+[[subject.unit.chapter]]
+key = "federalism"
+name = "Federalism"
+
+[[subject.unit.chapter]]
+key = "gender-religion-and-caste"
+name = "Gender, Religion and Caste"
+
+[[subject.unit.chapter]]
+key = "political-parties"
+name = "Political Parties"
+
+[[subject.unit.chapter]]
+key = "outcomes-of-democracy"
+name = "Outcomes of Democracy"
+
+[[subject.unit]]
+name = "Economics: Understanding Economic Development"
+
+[[subject.unit.chapter]]
+key = "development"
+name = "Development"
+
+[[subject.unit.chapter]]
+key = "sectors-of-the-indian-economy"
+name = "Sectors of the Indian Economy"
+
+[[subject.unit.chapter]]
+key = "money-and-credit"
+name = "Money and Credit"
+
+[[subject.unit.chapter]]
+key = "globalisation-and-the-indian-economy"
+name = "Globalisation and the Indian Economy"
+
+[[subject.unit.chapter]]
+key = "consumer-rights"
+name = "Consumer Rights"

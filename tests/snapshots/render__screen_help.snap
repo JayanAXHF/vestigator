@@ -1,0 +1,44 @@
+---
+source: tests/render.rs
+expression: text
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 planner  4 habits  5 questions  6 revision  7 mocks  8 mistakes  9 stats
+
+  EVERYWHERE                                                  COMMANDS
+    1–9         switch screen (4–9 in the syllabus)           :exam new <preset|custom> <name> [date]
+    Tab S-Tab   next / previous screen                            create an exam (see :presets)
+    :           command line                                  :exam use|date|rename|merge|rm …
+    ?           this help                                         switch, set date, rename, add a preset, delete
+    R           reload (re-read portside time)                :subject <name> / add <name>
+    q           back to today; quit from today                    add a subject / a child of the selection
+                                                              :rename <name>  note <text>
+  SYLLABUS                                                        rename the selection, set its notes
+    j k g G     move                                          :res <book|video|notes|dpp|link> <title> [url]
+    h l ⏎ ␣     collapse / expand                                 attach a resource
+    1 2 3       cycle lectures / practice / revision (! @ #   :filter pri:a status:doing <words>
+    space       topic status                                      filter the syllabus
+    p           priority A–D                                  :task <title> due: est: at: repeat: until: ch:
+    s / S       time with portside / resume                       add a task
+    r           add to revision                               :  repeat:
+    t m         task / mistake for this chapter                   daily, weekdays, weekends, mon,thu, every:3d
+    a A e x     add child / subject, rename, delete           :sub <title>
+    n o         notes, resource                                   subtask of the selected task
+    J K         reorder                                       :habit <name> every:<rule> target:<n>
+    / c z Z     filter, clear, fold all, unfold all               add a habit
+                                                              :solved <n|+n|-n>  target <n>
+  PLANNER                                                         questions today / daily goal
+    space       to do → doing → done                          :method standard|fibonacci|supermemo
+    a b e       add task / subtask, edit                          revision ladder for new chapters
+    < >         move a day                                    :mock <name> on:<date> target:<marks>
+    s           time with portside                                log a mock test
+    x X         delete (skip occurrence) / end series         :score <subject> <got>/<max> att:N cor:N
+    [ ] T v     week, today, month view                           score for the selected mock
+                                                              :mistake <kind> <text> ch:<key> mock:<id>
+  OTHERS                                                          kinds: conceptual calculation silly formula time
+    habits      space/+ log, - undo, a add, x archive         :theme <name>  rollover <hour>  portside <bin>
+    questions   +/- one, ]/[ ten, e set                           settings
+    revision    enter reviewed, s time, x drop                :export [file]  import <file>
+    mocks       a add, s score, m mistake, x delete               JSON backup / restore
+    mistakes    a add, f filter kind, x delete
+    stats       d w m a range                                 Dates: today, tomorrow, fri, +3d, 2027-01-22
+ HELP   j/k scroll  q back                                                                                     30m today  ·  D-38

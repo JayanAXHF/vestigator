@@ -1,0 +1,217 @@
+id = "cbse-12-pcm"
+name = "CBSE Class 12 (PCM)"
+description = "Physics, Chemistry and Mathematics by rationalised NCERT chapters, grouped into CBSE units. Add English and electives with :subject."
+
+[[subject]]
+key = "phy"
+name = "Physics"
+
+[[subject.unit]]
+name = "Electrostatics"
+
+[[subject.unit.chapter]]
+key = "electric-charges-and-fields"
+name = "Electric Charges and Fields"
+
+[[subject.unit.chapter]]
+key = "electrostatic-potential-and-capacitance"
+name = "Electrostatic Potential and Capacitance"
+
+[[subject.unit]]
+name = "Current Electricity"
+
+[[subject.unit.chapter]]
+key = "current-electricity"
+name = "Current Electricity"
+
+[[subject.unit]]
+name = "Magnetic Effects of Current and Magnetism"
+
+[[subject.unit.chapter]]
+key = "moving-charges-and-magnetism"
+name = "Moving Charges and Magnetism"
+
+[[subject.unit.chapter]]
+key = "magnetism-and-matter"
+name = "Magnetism and Matter"
+
+[[subject.unit]]
+name = "Electromagnetic Induction and Alternating Currents"
+
+[[subject.unit.chapter]]
+key = "electromagnetic-induction"
+name = "Electromagnetic Induction"
+
+[[subject.unit.chapter]]
+key = "alternating-current"
+name = "Alternating Current"
+
+[[subject.unit]]
+name = "Electromagnetic Waves"
+
+[[subject.unit.chapter]]
+key = "electromagnetic-waves"
+name = "Electromagnetic Waves"
+
+[[subject.unit]]
+name = "Optics"
+
+[[subject.unit.chapter]]
+key = "ray-optics-and-optical-instruments"
+name = "Ray Optics and Optical Instruments"
+
+[[subject.unit.chapter]]
+key = "wave-optics"
+name = "Wave Optics"
+
+[[subject.unit]]
+name = "Dual Nature of Radiation and Matter"
+
+[[subject.unit.chapter]]
+key = "dual-nature-of-radiation-and-matter"
+name = "Dual Nature of Radiation and Matter"
+
+[[subject.unit]]
+name = "Atoms and Nuclei"
+
+[[subject.unit.chapter]]
+key = "atoms"
+name = "Atoms"
+
+[[subject.unit.chapter]]
+key = "nuclei"
+name = "Nuclei"
+
+[[subject.unit]]
+name = "Electronic Devices"
+
+[[subject.unit.chapter]]
+key = "semiconductor-electronics-materials-devices-and-simple-circuits"
+name = "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+
+[[subject]]
+key = "chem"
+name = "Chemistry"
+
+[[subject.unit]]
+name = "Physical Chemistry"
+
+[[subject.unit.chapter]]
+key = "solutions"
+name = "Solutions"
+
+[[subject.unit.chapter]]
+key = "electrochemistry"
+name = "Electrochemistry"
+
+[[subject.unit.chapter]]
+key = "chemical-kinetics"
+name = "Chemical Kinetics"
+
+[[subject.unit]]
+name = "Inorganic Chemistry"
+
+[[subject.unit.chapter]]
+key = "the-d-and-f-block-elements"
+name = "The d- and f-Block Elements"
+
+[[subject.unit.chapter]]
+key = "coordination-compounds"
+name = "Coordination Compounds"
+
+[[subject.unit]]
+name = "Organic Chemistry"
+
+[[subject.unit.chapter]]
+key = "haloalkanes-and-haloarenes"
+name = "Haloalkanes and Haloarenes"
+
+[[subject.unit.chapter]]
+key = "alcohols-phenols-and-ethers"
+name = "Alcohols, Phenols and Ethers"
+
+[[subject.unit.chapter]]
+key = "aldehydes-ketones-and-carboxylic-acids"
+name = "Aldehydes, Ketones and Carboxylic Acids"
+
+[[subject.unit.chapter]]
+key = "amines"
+name = "Amines"
+
+[[subject.unit.chapter]]
+key = "biomolecules"
+name = "Biomolecules"
+
+[[subject]]
+key = "math"
+name = "Mathematics"
+
+[[subject.unit]]
+name = "Relations and Functions"
+
+[[subject.unit.chapter]]
+key = "relations-and-functions"
+name = "Relations and Functions"
+
+[[subject.unit.chapter]]
+key = "inverse-trigonometric-functions"
+name = "Inverse Trigonometric Functions"
+
+[[subject.unit]]
+name = "Algebra"
+
+[[subject.unit.chapter]]
+key = "matrices"
+name = "Matrices"
+
+[[subject.unit.chapter]]
+key = "determinants"
+name = "Determinants"
+
+[[subject.unit]]
+name = "Calculus"
+
+[[subject.unit.chapter]]
+key = "continuity-and-differentiability"
+name = "Continuity and Differentiability"
+
+[[subject.unit.chapter]]
+key = "application-of-derivatives"
+name = "Application of Derivatives"
+
+[[subject.unit.chapter]]
+key = "integrals"
+name = "Integrals"
+
+[[subject.unit.chapter]]
+key = "application-of-integrals"
+name = "Application of Integrals"
+
+[[subject.unit.chapter]]
+key = "differential-equations"
+name = "Differential Equations"
+
+[[subject.unit]]
+name = "Vectors and Three-Dimensional Geometry"
+
+[[subject.unit.chapter]]
+key = "vector-algebra"
+name = "Vector Algebra"
+
+[[subject.unit.chapter]]
+key = "three-dimensional-geometry"
+name = "Three Dimensional Geometry"
+
+[[subject.unit]]
+name = "Linear Programming"
+
+[[subject.unit.chapter]]
+key = "linear-programming"
+name = "Linear Programming"
+
+[[subject.unit]]
+name = "Probability"
+
+[[subject.unit.chapter]]
+key = "probability"
+name = "Probability"
