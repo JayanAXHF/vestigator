@@ -1,5 +1,7 @@
 # vestigator
 
+![Made with VHS](https://vhs.charm.sh/vhs-1kdIVDxdpKS7YCXpVJeEUO.gif)
+
 An all-in-one study tracker for the terminal: syllabus progress, a planner with recurring tasks,
 habits, daily question counts, spaced revision, mock-test analysis and a mistake notebook. Its
 features are modelled on [chaosprep](https://chaosprep.in). Timing is done by
