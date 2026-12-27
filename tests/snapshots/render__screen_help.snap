@@ -26,7 +26,7 @@ expression: text
     n o         notes, resource                               :habit <name> every:<rule> target:<n>
     J K         reorder                                           add a habit
     / c z Z     filter, clear, fold all, unfold all           :solved <n|+n|-n>  target <n>
-                                                                  questions today / daily goal
+                                                                  this exam's questions today / daily goal (all exams)
   PLANNER                                                     :method standard|fibonacci|supermemo
     space       to do → doing → done                              revision ladder for new chapters
     a b e       add task / subtask, edit                      :mock <name> on:<date> target:<marks>

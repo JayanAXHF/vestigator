@@ -458,7 +458,7 @@ impl App {
             }
             Action::BumpQuestions(delta) => {
                 let n = self.data.questions_on(self.data.today) + delta;
-                self.db.set_questions(self.data.today, n.max(0))?;
+                self.set_questions(n)?;
                 self.reload()?;
                 Ok(None)
             }
@@ -593,6 +593,12 @@ impl App {
             .as_ref()
             .map(|e| e.id)
             .ok_or_else(|| bad("no exam yet: :exam new <preset|custom> <name> [date]"))
+    }
+
+    /// Sets today's question count for the active exam.
+    fn set_questions(&self, n: i64) -> Result<()> {
+        let exam = self.data.exam.as_ref().map(|e| e.id);
+        self.db.set_questions(exam, self.data.today, n.max(0))
     }
 
     /// The exam with this slug, or the active one.
@@ -940,7 +946,7 @@ impl App {
                 } else {
                     n
                 };
-                self.db.set_questions(today, n.max(0))?;
+                self.set_questions(n)?;
                 self.reloaded(ToastKind::Success, format!("{} questions today", n.max(0)))
             }
             Command::QuestionTarget(n) => {
@@ -1397,6 +1403,29 @@ mod tests {
             assert_eq!(a.data().exam_slug(), Some("boards"));
             assert_eq!(a.mode(), Mode::Mocks);
         }
+    }
+
+    #[test]
+    fn questions_are_counted_per_exam() {
+        let mut a = app();
+        let today = a.data().today;
+        // Counted before any exam exists, then taken over by the first one.
+        cmd(&mut a, "solved 7");
+        assert_eq!(a.data().questions_on(today), 7);
+        cmd(&mut a, "exam new custom One");
+        assert_eq!(a.data().questions_on(today), 7);
+
+        cmd(&mut a, "exam new custom Two");
+        assert_eq!(a.data().questions_on(today), 0);
+        cmd(&mut a, "solved 3");
+        a.process(Action::BumpQuestions(10));
+        assert_eq!(a.data().questions_on(today), 13);
+        cmd(&mut a, "exam use one");
+        cmd(&mut a, "solved +1");
+        assert_eq!(a.data().questions_on(today), 8);
+        assert_eq!(a.data().questions_total, 8);
+        cmd(&mut a, "exam use two");
+        assert_eq!(a.data().questions_on(today), 13);
     }
 
     #[test]

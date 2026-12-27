@@ -101,7 +101,7 @@ const COMMANDS: &[(&str, &str)] = &[
     ("habit <name> every:<rule> target:<n>", "add a habit"),
     (
         "solved <n|+n|-n>  target <n>",
-        "questions today / daily goal",
+        "this exam's questions today / daily goal (all exams)",
     ),
     (
         "method standard|fibonacci|supermemo",

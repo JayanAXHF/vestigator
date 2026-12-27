@@ -13,7 +13,7 @@ use crate::clock::weekday_short;
 use super::ui::{self, bold};
 use super::{AppContext, Component};
 
-/// Daily question practice: today's count against the target, streak, a week of bars, and a
+/// Daily question practice for the active exam: today's count against the target, streak, a week of bars, and a
 /// heatmap.
 #[derive(Debug, Default)]
 pub struct QuestionsComponent;
@@ -68,7 +68,16 @@ impl Component for QuestionsComponent {
             t.surface_alt,
         ));
         Paragraph::new(vec![
-            Line::styled("Questions solved", bold(t.text)),
+            Line::from(vec![
+                Span::styled("Questions solved", bold(t.text)),
+                Span::styled(
+                    d.exam
+                        .as_ref()
+                        .map(|e| format!("   {}", e.name))
+                        .unwrap_or_default(),
+                    t.dim(),
+                ),
+            ]),
             Line::default(),
             Line::from(spans),
             Line::styled(

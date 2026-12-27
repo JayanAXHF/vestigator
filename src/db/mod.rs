@@ -133,8 +133,9 @@ impl Database {
                 PRIMARY KEY (habit_id, day)
             );
             CREATE TABLE IF NOT EXISTS question_log (
-                day   TEXT PRIMARY KEY,
-                count INTEGER NOT NULL
+                exam_id INTEGER REFERENCES exams(id) ON DELETE CASCADE,
+                day     TEXT NOT NULL,
+                count   INTEGER NOT NULL
             );
             CREATE TABLE IF NOT EXISTS revisions (
                 id       INTEGER PRIMARY KEY,
@@ -170,6 +171,36 @@ impl Database {
                 day      TEXT NOT NULL
             );",
         )?;
+        Self::migrate_question_log(conn)
+    }
+
+    /// Question counts used to be global, one row per day. Rebuilds that table with an exam
+    /// column; the old rows stay unassigned until `adopt_questions`.
+    fn migrate_question_log(conn: &Connection) -> Result<()> {
+        let per_exam: bool = conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM pragma_table_info('question_log') WHERE name = 'exam_id')",
+            [],
+            |r| r.get(0),
+        )?;
+        let tx = conn.unchecked_transaction()?;
+        if !per_exam {
+            tx.execute_batch(
+                "ALTER TABLE question_log RENAME TO question_log_old;
+                CREATE TABLE question_log (
+                    exam_id INTEGER REFERENCES exams(id) ON DELETE CASCADE,
+                    day     TEXT NOT NULL,
+                    count   INTEGER NOT NULL
+                );
+                INSERT INTO question_log (day, count) SELECT day, count FROM question_log_old;
+                DROP TABLE question_log_old;",
+            )?;
+        }
+        // Not a primary key: NULLs would count as distinct.
+        tx.execute_batch(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_question_log
+             ON question_log (COALESCE(exam_id, 0), day);",
+        )?;
+        tx.commit()?;
         Ok(())
     }
 
@@ -691,29 +722,41 @@ impl Database {
 
     // ---------------------------------------------------------------- questions
 
-    pub fn set_questions(&self, day: Date, count: i64) -> Result<()> {
+    /// Sets the count for `day`. `exam` is `None` only while there are no exams.
+    pub fn set_questions(&self, exam: Option<i64>, day: Date, count: i64) -> Result<()> {
         self.conn.execute(
-            "INSERT INTO question_log (day, count) VALUES (?1, ?2)
-             ON CONFLICT (day) DO UPDATE SET count = ?2",
-            params![fmt_day(day), count.max(0)],
+            "INSERT INTO question_log (exam_id, day, count) VALUES (?1, ?2, ?3)
+             ON CONFLICT (COALESCE(exam_id, 0), day) DO UPDATE SET count = ?3",
+            params![exam, fmt_day(day), count],
         )?;
         Ok(())
     }
 
-    pub fn questions(&self, from: Date, to: Date) -> Result<HashMap<Date, i64>> {
-        let mut stmt = self
-            .conn
-            .prepare("SELECT day, count FROM question_log WHERE day >= ?1 AND day <= ?2")?;
-        let rows = stmt.query_map(params![fmt_day(from), fmt_day(to)], |r| {
+    /// Gives counts that belong to no exam to `exam`: those logged before counts were kept per
+    /// exam, restored from such a backup, or logged before the first exam existed.
+    pub fn adopt_questions(&self, exam: i64) -> Result<()> {
+        self.conn.execute(
+            "UPDATE question_log SET exam_id = ?1 WHERE exam_id IS NULL",
+            params![exam],
+        )?;
+        Ok(())
+    }
+
+    pub fn questions(&self, exam: Option<i64>, from: Date, to: Date) -> Result<HashMap<Date, i64>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT day, count FROM question_log
+             WHERE exam_id IS ?1 AND day >= ?2 AND day <= ?3",
+        )?;
+        let rows = stmt.query_map(params![exam, fmt_day(from), fmt_day(to)], |r| {
             Ok((day_col(r, 0)?, r.get(1)?))
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
-    pub fn questions_total(&self) -> Result<i64> {
+    pub fn questions_total(&self, exam: Option<i64>) -> Result<i64> {
         Ok(self.conn.query_row(
-            "SELECT COALESCE(SUM(count), 0) FROM question_log",
-            [],
+            "SELECT COALESCE(SUM(count), 0) FROM question_log WHERE exam_id IS ?1",
+            params![exam],
             |r| r.get(0),
         )?)
     }
@@ -1184,8 +1227,10 @@ mod tests {
         assert_eq!(db.bump_habit(h.id, d, 1).unwrap(), 1);
         assert_eq!(db.bump_habit(h.id, d, -5).unwrap(), 0);
 
-        db.set_questions(d, 42).unwrap();
-        assert_eq!(db.questions(d, d).unwrap()[&d], 42);
+        db.set_questions(Some(exam.id), d, 40).unwrap();
+        db.set_questions(Some(exam.id), d, 42).unwrap();
+        assert_eq!(db.questions(Some(exam.id), d, d).unwrap()[&d], 42);
+        assert!(db.questions(None, d, d).unwrap().is_empty());
 
         let kin = db
             .tree(exam.id)
@@ -1204,6 +1249,39 @@ mod tests {
         }
         assert_eq!(db.review(&rev, d).unwrap(), None);
         assert!(db.revisions(exam.id).unwrap().is_empty());
+    }
+
+    #[test]
+    fn global_question_counts_migrate_to_an_exam() {
+        let (mut db, exam) = db_with_exam();
+        let d = date!(2026 - 12 - 15);
+        db.conn
+            .execute_batch(
+                "DROP TABLE question_log;
+                 CREATE TABLE question_log (day TEXT PRIMARY KEY, count INTEGER NOT NULL);
+                 INSERT INTO question_log VALUES ('2026-12-14', 30), ('2026-12-15', 12);",
+            )
+            .unwrap();
+        let old_backup = db.export_json().unwrap();
+        // Migrating again must change nothing.
+        Database::migrate(&db.conn).unwrap();
+        Database::migrate(&db.conn).unwrap();
+        assert_eq!(db.questions_total(None).unwrap(), 42);
+
+        let other = db.create_exam("Other", None, None).unwrap();
+        db.adopt_questions(exam.id).unwrap();
+        assert_eq!(db.questions_total(None).unwrap(), 0);
+        assert_eq!(db.questions(Some(exam.id), d, d).unwrap()[&d], 12);
+        db.set_questions(Some(other.id), d, 5).unwrap();
+        db.adopt_questions(other.id).unwrap();
+        assert_eq!(db.questions_total(Some(exam.id)).unwrap(), 42);
+        db.delete_exam(other.id).unwrap();
+        assert_eq!(db.questions_total(Some(other.id)).unwrap(), 0);
+        assert_eq!(db.questions_total(Some(exam.id)).unwrap(), 42);
+
+        // A backup from before the change restores as unassigned counts.
+        db.import_json(&old_backup).unwrap();
+        assert_eq!(db.questions_total(None).unwrap(), 42);
     }
 
     #[test]

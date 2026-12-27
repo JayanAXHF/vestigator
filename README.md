@@ -80,7 +80,7 @@ In the syllabus, `1`–`3` are the progress tracks, so only `4`–`9` and `Tab` 
 | `:task <title> [due:] [est:] [at:] [repeat:] [until:] [ch:]` | Add a task, e.g. `due:fri est:45m at:9-10:30 repeat:weekdays ch:phy/kinematics` |
 | `:sub <title>` | Add a subtask to the selected task |
 | `:habit <name> [every:<rule>] [target:<n>]` | Track a habit |
-| `:solved <n\|+n\|-n>` · `:target <n>` | Set today's question count; set the daily goal |
+| `:solved <n\|+n\|-n>` · `:target <n>` | Set today's question count for the active exam; set the daily goal, shared by all exams |
 | `:method standard\|fibonacci\|supermemo` | Interval ladder for chapters added to revision |
 | `:mock <name> [on:<date>] [target:<marks>]` | Log a mock test |
 | `:score <subject> <got>/<max> [att:N] [cor:N]` | Add a subject score to the selected mock |

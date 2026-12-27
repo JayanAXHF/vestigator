@@ -41,6 +41,7 @@ pub struct Data {
     pub overdue: Vec<Task>,
     pub habits: Vec<Habit>,
     pub habit_log: HashMap<(i64, Date), i64>,
+    /// The active exam's question counts.
     pub questions: HashMap<Date, i64>,
     pub questions_total: i64,
     pub question_target: i64,
@@ -86,6 +87,7 @@ impl Data {
             .cloned();
         match &self.exam {
             Some(exam) => {
+                db.adopt_questions(exam.id)?;
                 self.tree = db.tree(exam.id)?;
                 self.resources = db.exam_resources(exam.id)?;
                 self.revisions = db.revisions(exam.id)?;
@@ -108,8 +110,9 @@ impl Data {
         let from = today - Duration::days(HISTORY_DAYS);
         self.habits = db.habits()?;
         self.habit_log = db.habit_log(from, today)?;
-        self.questions = db.questions(from, today)?;
-        self.questions_total = db.questions_total()?;
+        let exam_id = self.exam.as_ref().map(|e| e.id);
+        self.questions = db.questions(exam_id, from, today)?;
+        self.questions_total = db.questions_total(exam_id)?;
         Ok(())
     }
 

@@ -102,7 +102,7 @@ impl Component for ExamsComponent {
                 Some(Action::Toast(
                     ToastKind::Info,
                     format!(
-                        "Press x again to delete {} with its syllabus, mocks and mistakes",
+                        "Press x again to delete {} and its syllabus, questions, mocks and mistakes",
                         exam.name
                     ),
                 ))
