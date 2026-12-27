@@ -15,6 +15,7 @@ use crate::clock::{self, fmt_day, parse_minutes, parse_relative};
 use crate::commands::{self, Command, task_opt};
 use crate::components::command_line::CommandLineComponent;
 use crate::components::dashboard::DashboardComponent;
+use crate::components::exams::ExamsComponent;
 use crate::components::habits::HabitsComponent;
 use crate::components::help::HelpComponent;
 use crate::components::mistakes::MistakesComponent;
@@ -67,6 +68,7 @@ pub struct App {
     mistakes: MistakesComponent,
     stats: StatsComponent,
     help: HelpComponent,
+    exams: ExamsComponent,
     command_line: CommandLineComponent,
 
     toast: Option<Toast>,
@@ -118,6 +120,7 @@ impl App {
             mistakes: MistakesComponent::default(),
             stats: StatsComponent::default(),
             help: HelpComponent::default(),
+            exams: ExamsComponent::default(),
             command_line: CommandLineComponent::default(),
             toast: None,
             pending_launch: None,
@@ -139,7 +142,21 @@ impl App {
         self.data.question_target = i64::from(self.config.question_target);
         let today = self.today();
         self.data
-            .load(&self.db, self.config.active_exam.as_deref(), today)
+            .load(&self.db, self.config.active_exam.as_deref(), today)?;
+        if self.exams.is_open() {
+            self.data.load_exam_progress(&self.db)?;
+        }
+        Ok(())
+    }
+
+    /// Reloads after the active exam changed, dropping state that belonged to the old one.
+    fn active_exam_changed(&mut self) -> Result<()> {
+        self.reload()?;
+        self.data.load_time(&self.portside);
+        // Chapter keys can repeat across exams, so the same key may need a new summary.
+        self.summary_key = None;
+        self.syllabus.set_filter(None);
+        Ok(())
     }
 
     pub fn run(&mut self, terminal: &mut DefaultTerminal) -> Result<()> {
@@ -278,6 +295,11 @@ impl App {
             }
             Action::Go(mode) => {
                 self.mode = mode;
+                Ok(None)
+            }
+            Action::OpenExams => {
+                self.data.load_exam_progress(&self.db)?;
+                self.exams.open();
                 Ok(None)
             }
             Action::Prompt(prefill) => {
@@ -487,6 +509,10 @@ impl App {
         if self.mode == Mode::CommandLine {
             return self.command_line.handle_key(key);
         }
+        if self.exams.is_open() {
+            let ctx = ctx!(self);
+            return self.exams.handle_key(key, &ctx);
+        }
         match key.code {
             KeyCode::Char(':') => return Some(Action::Prompt(String::new())),
             KeyCode::Char('?') => {
@@ -504,6 +530,7 @@ impl App {
             KeyCode::Tab | KeyCode::BackTab => {
                 return Some(Action::Go(self.cycle_screen(key.code == KeyCode::Tab)));
             }
+            KeyCode::Char('E') => return Some(Action::OpenExams),
             KeyCode::Char('R') => return Some(Action::Reload),
             KeyCode::Char('q') | KeyCode::Esc => {
                 return match self.mode {
@@ -568,6 +595,18 @@ impl App {
             .ok_or_else(|| bad("no exam yet: :exam new <preset|custom> <name> [date]"))
     }
 
+    /// The exam with this slug, or the active one.
+    fn exam_or_active(&self, slug: Option<&str>) -> Result<i64> {
+        match slug {
+            None => self.exam_id(),
+            Some(slug) => self
+                .db
+                .exam(slug)?
+                .map(|e| e.id)
+                .ok_or_else(|| bad(format!("no exam {slug}"))),
+        }
+    }
+
     fn date_arg(&self, s: &str) -> Result<Date> {
         parse_relative(s, self.data.today).ok_or_else(|| {
             bad(format!(
@@ -620,6 +659,18 @@ impl App {
 
     fn execute(&mut self, cmd: Command) -> Result<Option<Action>> {
         let today = self.data.today;
+        // Commands that edit the exam list keep the switcher open; the rest act on the screen
+        // underneath.
+        if !matches!(
+            cmd,
+            Command::ExamRename { .. }
+                | Command::ExamDate { .. }
+                | Command::ExamDelete(_)
+                | Command::ExamMerge(_)
+                | Command::ExamList
+        ) {
+            self.exams.close();
+        }
         match cmd {
             Command::Quit => Ok(Some(Action::Quit)),
             Command::Go(Mode::Help) => {
@@ -659,8 +710,7 @@ impl App {
                 let exam = self.db.create_exam(&name, date, preset.as_ref())?;
                 self.config.active_exam = Some(exam.slug.clone());
                 self.save_config("")?;
-                self.reload()?;
-                self.data.load_time(&self.portside);
+                self.active_exam_changed()?;
                 self.mode = Mode::Syllabus;
                 Self::toast(
                     ToastKind::Success,
@@ -679,12 +729,12 @@ impl App {
                 }
                 self.config.active_exam = Some(slug.clone());
                 self.save_config("")?;
-                self.reload()?;
-                self.data.load_time(&self.portside);
-                Self::toast(ToastKind::Success, format!("Switched to {slug}"))
+                self.active_exam_changed()?;
+                let name = self.data.exam.as_ref().map_or(slug, |e| e.name.clone());
+                Self::toast(ToastKind::Success, format!("Switched to {name}"))
             }
-            Command::ExamDate(date) => {
-                let id = self.exam_id()?;
+            Command::ExamDate { exam, date } => {
+                let id = self.exam_or_active(exam.as_deref())?;
                 let date = date.map(|d| self.date_arg(&d)).transpose()?;
                 self.db.set_exam_date(id, date)?;
                 self.reloaded(
@@ -694,41 +744,31 @@ impl App {
                     }),
                 )
             }
-            Command::ExamRename(name) => {
-                let id = self.exam_id()?;
+            Command::ExamRename { exam, name } => {
+                let id = self.exam_or_active(exam.as_deref())?;
                 self.db.rename_exam(id, &name)?;
                 self.reloaded(
                     ToastKind::Success,
                     format!("Renamed to {name} (portside link id unchanged)"),
                 )
             }
-            Command::ExamList => {
-                if self.data.exams.is_empty() {
-                    return Self::toast(ToastKind::Info, "No exams yet");
-                }
-                let list: Vec<String> = self
-                    .data
-                    .exams
-                    .iter()
-                    .map(|e| {
-                        let active = self.data.exam.as_ref().is_some_and(|a| a.id == e.id);
-                        format!("{}{}", e.slug, if active { "*" } else { "" })
-                    })
-                    .collect();
-                Self::toast(ToastKind::Info, format!("Exams: {}", list.join(", ")))
-            }
+            Command::ExamList => Ok(Some(Action::OpenExams)),
             Command::ExamDelete(slug) => {
                 let exam = self
                     .db
                     .exam(&slug)?
                     .ok_or_else(|| bad(format!("no exam {slug}")))?;
+                let was_active = self.data.exam.as_ref().is_some_and(|e| e.id == exam.id);
                 self.db.delete_exam(exam.id)?;
                 if self.config.active_exam.as_deref() == Some(slug.as_str()) {
                     self.config.active_exam = None;
                     self.save_config("")?;
                 }
-                self.reload()?;
-                self.data.load_time(&self.portside);
+                if was_active {
+                    self.active_exam_changed()?;
+                } else {
+                    self.reload()?;
+                }
                 Self::toast(
                     ToastKind::Success,
                     format!("Deleted {} (portside sessions are kept)", exam.name),
@@ -1075,12 +1115,17 @@ impl App {
             Mode::Help => &mut self.help,
         };
         component.render(main, buf, &ctx);
-        let hints = component.hints(&ctx);
+        let (label, hints) = if self.exams.is_open() {
+            self.exams.render(main, buf, &ctx);
+            ("exams", self.exams.hints(&ctx))
+        } else {
+            (screen.label(), component.hints(&ctx))
+        };
 
         if self.mode == Mode::CommandLine {
             self.command_line.render(status, buf, &ctx);
         } else {
-            status_bar::render(status, buf, &ctx, screen.label(), &hints);
+            status_bar::render(status, buf, &ctx, label, &hints);
         }
         if let Some(toast) = &self.toast {
             render_toast(buf, area, &theme, toast);
@@ -1107,6 +1152,10 @@ impl App {
     /// Test hook: replaces tracked time without running portside.
     pub fn set_time(&mut self, time: crate::portside::TimeData) {
         self.data.time = time;
+    }
+
+    pub fn exams_open(&self) -> bool {
+        self.exams.is_open()
     }
 
     /// Test hooks.
@@ -1308,6 +1357,96 @@ mod tests {
         assert_eq!(a.data().mistakes.len(), 1);
         cmd(&mut a, "score Maths 90/80");
         assert!(a.toast_message().unwrap().contains("obtained"));
+    }
+
+    /// Three exams, listed as jee (active, first), boards, olympiad (undated).
+    fn three_exams() -> App {
+        let mut a = app();
+        cmd(&mut a, r#"exam new custom "Olympiad""#);
+        cmd(&mut a, r#"exam new custom "Boards" 2099-03-01"#);
+        cmd(&mut a, r#"exam new jee "JEE" 2099-01-22"#);
+        assert_eq!(a.data().exam_slug(), Some("jee"));
+        a
+    }
+
+    fn typed(a: &mut App, s: &str) {
+        for c in s.chars() {
+            key(a, KeyCode::Char(c));
+        }
+    }
+
+    #[test]
+    fn switcher_switches_and_keeps_the_screen() {
+        let mut a = three_exams();
+        cmd(&mut a, "filter optics");
+        a.process(Action::Go(Mode::Mocks));
+        typed(&mut a, "Ej");
+        assert!(a.exams_open());
+        key(&mut a, KeyCode::Enter);
+        assert!(!a.exams_open());
+        assert_eq!(a.data().exam_slug(), Some("boards"));
+        assert_eq!(a.config.active_exam.as_deref(), Some("boards"));
+        assert_eq!(a.mode(), Mode::Mocks);
+        assert_eq!(a.syllabus.filter(), None);
+
+        // Leaving without choosing changes nothing, whichever key closes it.
+        for close in [KeyCode::Esc, KeyCode::Char('q'), KeyCode::Char('E')] {
+            typed(&mut a, "EG");
+            key(&mut a, close);
+            assert!(!a.exams_open());
+            assert_eq!(a.data().exam_slug(), Some("boards"));
+            assert_eq!(a.mode(), Mode::Mocks);
+        }
+    }
+
+    #[test]
+    fn switcher_edits_the_highlighted_exam() {
+        let mut a = three_exams();
+        typed(&mut a, "Eje");
+        assert_eq!(a.mode(), Mode::CommandLine);
+        typed(&mut a, " 2");
+        key(&mut a, KeyCode::Enter);
+        assert!(a.exams_open());
+        assert_eq!(a.data().exams[1].name, "Boards 2");
+        assert_eq!(a.data().exam.as_ref().unwrap().name, "JEE");
+
+        // An earlier date moves it to the top; the selection follows it.
+        typed(&mut a, "d");
+        key(&mut a, KeyCode::Enter);
+        a.process(Action::Prompt("exam date exam:boards 2098-01-01".into()));
+        key(&mut a, KeyCode::Enter);
+        assert!(a.exams_open());
+        assert_eq!(a.data().exams[0].slug, "boards");
+        key(&mut a, KeyCode::Enter);
+        assert_eq!(a.data().exam_slug(), Some("boards"));
+
+        cmd(&mut a, "exam rename exam:nope X");
+        assert!(a.toast_message().unwrap().contains("no exam nope"));
+    }
+
+    #[test]
+    fn switcher_deletes_after_confirmation() {
+        let mut a = three_exams();
+        typed(&mut a, "Ex");
+        assert_eq!(a.data().exams.len(), 3);
+        // Moving away cancels the confirmation.
+        typed(&mut a, "jkx");
+        assert_eq!(a.data().exams.len(), 3);
+        typed(&mut a, "x");
+        assert_eq!(a.data().exams.len(), 2);
+        assert_eq!(a.data().exam_slug(), Some("boards"));
+        typed(&mut a, "xxxx");
+        assert!(a.data().exams.is_empty() && a.data().exam.is_none());
+        // Every key is safe on the empty list, and `a` still starts an exam.
+        typed(&mut a, "jkGgxed");
+        key(&mut a, KeyCode::Enter);
+        assert!(a.exams_open());
+        typed(&mut a, "a");
+        assert_eq!(a.mode(), Mode::CommandLine);
+        typed(&mut a, "custom New");
+        key(&mut a, KeyCode::Enter);
+        assert!(!a.exams_open());
+        assert_eq!(a.data().exam_slug(), Some("new"));
     }
 
     #[test]

@@ -18,8 +18,16 @@ pub enum Command {
         date: Option<String>,
     },
     ExamUse(String),
-    ExamDate(Option<String>),
-    ExamRename(String),
+    /// `exam` is a slug; `None` means the active exam.
+    ExamDate {
+        exam: Option<String>,
+        date: Option<String>,
+    },
+    ExamRename {
+        exam: Option<String>,
+        name: String,
+    },
+    /// Open the exam switcher.
     ExamList,
     ExamDelete(String),
     /// Add a preset's subjects to the active exam.
@@ -185,8 +193,20 @@ pub fn parse(input: &str) -> Result<Command> {
             Some("use") => {
                 Command::ExamUse(arg(1).ok_or_else(|| bad("usage: exam use <slug>"))?.into())
             }
-            Some("date") => Command::ExamDate(arg(1).filter(|d| *d != "none").map(str::to_string)),
-            Some("rename") => Command::ExamRename(rest(&args[1..])?),
+            Some("date") => {
+                let (words, opts) = split_opts(&args[1..], &["exam"]);
+                Command::ExamDate {
+                    exam: opt(&opts, "exam").map(str::to_string),
+                    date: words.into_iter().next().filter(|d| d != "none"),
+                }
+            }
+            Some("rename") => {
+                let (words, opts) = split_opts(&args[1..], &["exam"]);
+                Command::ExamRename {
+                    exam: opt(&opts, "exam").map(str::to_string),
+                    name: rest(&words)?,
+                }
+            }
             Some("rm" | "delete") => {
                 Command::ExamDelete(arg(1).ok_or_else(|| bad("usage: exam rm <slug>"))?.into())
             }
@@ -325,6 +345,35 @@ mod tests {
         assert_eq!(title, "Revise ratio 3:2");
         assert_eq!(task_opt(&opts, "due"), Some("fri"));
         assert_eq!(task_opt(&opts, "repeat"), Some("weekdays"));
+    }
+
+    #[test]
+    fn exam_rename_and_date_targets() {
+        let rename = |exam: Option<&str>, name: &str| Command::ExamRename {
+            exam: exam.map(Into::into),
+            name: name.into(),
+        };
+        let date = |exam: Option<&str>, date: Option<&str>| Command::ExamDate {
+            exam: exam.map(Into::into),
+            date: date.map(Into::into),
+        };
+        for (input, want) in [
+            ("exam rename Final boards", rename(None, "Final boards")),
+            (
+                "exam rename exam:boards Final boards",
+                rename(Some("boards"), "Final boards"),
+            ),
+            ("exam date +3d", date(None, Some("+3d"))),
+            ("exam date none", date(None, None)),
+            (
+                "exam date exam:boards fri",
+                date(Some("boards"), Some("fri")),
+            ),
+            ("exam date exam:boards", date(Some("boards"), None)),
+        ] {
+            assert_eq!(parse(input).unwrap(), want, "{input}");
+        }
+        assert!(parse("exam rename exam:boards").is_err());
     }
 
     #[test]

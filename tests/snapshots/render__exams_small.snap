@@ -1,0 +1,16 @@
+---
+source: tests/render.rs
+expression: "draw(&mut app, 50, 12)"
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 pl
+
+  ▌
+  ▌ EXAMS   4
+  ▌
+  ▌   Class test                       passed
+  ▌   ────────────────   0%      0/0 chapters
+  ▌
+  ▌ ▌ JEE 2027  ● active                 D-38
+  ▌ ▌ ────────────────   1%     0/80 chapters
+  ▌
+ EXAMS   ⏎ switch  a add  e rename  d date  xD-38

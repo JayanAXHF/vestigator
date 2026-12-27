@@ -1,0 +1,44 @@
+---
+source: tests/render.rs
+expression: "draw(&mut app, 130, 40)"
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 planner  4 habits  5 questions  6 revision  7 mocks  8 mistakes  9 stats
+
+ ▜▛▙     ▟▀▙ ▟▀▙
+ ▐▌▐▌▄▄▄  ▄▛ ▜▄▛                     JEE 2027
+ ▐▌▟▘    ▄ █ █ █                     22 Jan 2027  ·  5 Sundays and 38 sleeps left
+ ▀▀▘     ▝▀▘ ▝▀▘
+
+
+ ▌                        ▌                        ▌                        ▌                        ▌
+ ▌ —                      ▌ 0/3                    ▌ 35/50                  ▌ 1%                     ▌ 0
+ ▌ studied (needs port    ▌ tasks today            ▌ questions              ▌ syllabus · 0/80 ch     ▌ revisions due
+ ▌                        ▌                        ▌                        ▌                        ▌
+
+ TODAY'S TASKS               ▌                                                                         DAY
+ 1 overdue                   ▌ EXAMS   4                                                               ue.
+ ☐ 09:00-10:00 Kinematics D  ▌
+ ☐ Mock analysis             ▌   Class test                                     1 Dec 2026  passed     s logged this week
+ ☐ Formula sheet             ▌   ──────────────────────────────────────────   0%      0/0 chapters
+                             ▌
+                             ▌ ▌ JEE 2027  ● active                            22 Jan 2027    D-38
+                             ▌ ▌ ──────────────────────────────────────────   1%     0/80 chapters
+                             ▌
+                             ▌   Boards                                         1 Mar 2027    D-76
+                             ▌   ──────────────────────────────────────────   0%     0/37 chapters
+                             ▌
+                             ▌   Olympiad                                          no date
+                             ▌   ──────────────────────────────────────────   0%      0/0 chapters
+                             ▌
+
+
+
+ QUESTIONS
+ Mon ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ◆
+ Wed ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ Fri ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ Sun ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ EXAMS   ⏎ switch  a add  e rename  d date  x delete  q close                                                                D-38

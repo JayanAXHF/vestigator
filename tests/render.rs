@@ -82,8 +82,12 @@ fn key(app: &mut App, c: KeyCode) {
 
 fn screen(app: &mut App, mode: Mode) -> String {
     app.process(Action::Go(mode));
+    draw(app, 130, 40)
+}
+
+fn draw(app: &mut App, width: u16, height: u16) -> String {
     app.clear_toast();
-    let mut term = Terminal::new(TestBackend::new(130, 40)).unwrap();
+    let mut term = Terminal::new(TestBackend::new(width, height)).unwrap();
     term.draw(|f| app.render_frame(f)).unwrap();
     let buf = term.backend().buffer();
     let mut out = String::new();
@@ -102,4 +106,36 @@ fn screens() {
         let text = screen(&mut app, mode);
         insta::assert_snapshot!(format!("screen_{}", mode.label()), text);
     }
+}
+
+#[test]
+fn exam_switcher() {
+    let mut app = app();
+    for c in [
+        r#"exam new custom "Olympiad""#,
+        r#"exam new cbse-12-pcm "Boards" 2027-03-01"#,
+        r#"exam new custom "Class test" 2026-12-01"#,
+        "exam use jee-2027",
+    ] {
+        app.process(Action::SubmitCommand(c.into()));
+        assert!(!app.toast_is_error(), "{c}: {:?}", app.toast_message());
+    }
+    app.process(Action::Go(Mode::Dashboard));
+    key(&mut app, KeyCode::Char('E'));
+    insta::assert_snapshot!("exams", draw(&mut app, 130, 40));
+    insta::assert_snapshot!("exams_small", draw(&mut app, 50, 12));
+    for (w, h) in [(1, 1), (5, 4), (12, 6), (30, 8)] {
+        draw(&mut app, w, h);
+    }
+}
+
+#[test]
+fn exam_switcher_empty() {
+    let db = Database::open_in_memory().unwrap();
+    let dir = std::env::temp_dir().join(format!("vestigator-render-empty-{}", std::process::id()));
+    let mut app = App::new(db, dir.join("config"), dir.join("data")).unwrap();
+    app.set_portside_bin("vestigator-test-no-such-portside");
+    app.set_today(TODAY).unwrap();
+    key(&mut app, KeyCode::Char('E'));
+    insta::assert_snapshot!("exams_empty", draw(&mut app, 100, 24));
 }

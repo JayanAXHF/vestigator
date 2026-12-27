@@ -1,5 +1,6 @@
 pub mod command_line;
 pub mod dashboard;
+pub mod exams;
 pub mod habits;
 pub mod help;
 pub mod mistakes;

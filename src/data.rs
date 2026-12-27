@@ -16,11 +16,22 @@ pub const HISTORY_DAYS: i64 = 371;
 pub const PLAN_BACK: i64 = 42;
 pub const PLAN_AHEAD: i64 = 70;
 
+/// Syllabus progress of one exam, for the exam switcher.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct ExamProgress {
+    /// 0..=1.
+    pub completion: f64,
+    pub done: usize,
+    pub total: usize,
+}
+
 #[derive(Debug)]
 pub struct Data {
     pub today: Date,
     pub exams: Vec<Exam>,
     pub exam: Option<Exam>,
+    /// By exam id; loaded only while the exam switcher is open (`load_exam_progress`).
+    pub exam_progress: HashMap<i64, ExamProgress>,
     pub tree: Tree,
     pub resources: Vec<Resource>,
     pub time: TimeData,
@@ -44,6 +55,7 @@ impl Default for Data {
             today: Date::MIN,
             exams: Vec::new(),
             exam: None,
+            exam_progress: HashMap::new(),
             tree: Tree::default(),
             resources: Vec::new(),
             time: TimeData::default(),
@@ -98,6 +110,25 @@ impl Data {
         self.habit_log = db.habit_log(from, today)?;
         self.questions = db.questions(from, today)?;
         self.questions_total = db.questions_total()?;
+        Ok(())
+    }
+
+    /// Reads every exam's tree for its progress. Separate from `load` so that ordinary edits
+    /// only read the active exam.
+    pub fn load_exam_progress(&mut self, db: &Database) -> Result<()> {
+        self.exam_progress.clear();
+        for exam in &self.exams {
+            let tree = db.tree(exam.id)?;
+            let (done, total) = tree.chapter_counts(None);
+            self.exam_progress.insert(
+                exam.id,
+                ExamProgress {
+                    completion: tree.overall_completion(),
+                    done,
+                    total,
+                },
+            );
+        }
         Ok(())
     }
 

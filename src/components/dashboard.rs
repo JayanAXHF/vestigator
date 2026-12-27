@@ -287,6 +287,6 @@ impl Component for DashboardComponent {
     }
 
     fn hints(&self, _ctx: &AppContext) -> String {
-        "a add task  + question  t planner  h habits  r revision  ? help  : command".into()
+        "a add task  + question  t planner  h habits  r revision  E exams  ? help  : command".into()
     }
 }

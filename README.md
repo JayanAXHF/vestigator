@@ -53,6 +53,7 @@ the rest of a command.
 
 | Screen | Keys |
 |---|---|
+| **Any screen: `E` exams** | A popup of every exam with its countdown and progress. `Enter` switch, `a` add, `e` rename, `d` set the date, `x x` delete, `Esc` close |
 | **1 Today** | `a` add a task, `+` one question, `t`/`h`/`r` jump to planner, habits, revision |
 | **2 Syllabus** | `j`/`k` move, `h`/`l`/`Enter` fold. `1`/`2`/`3` cycle lectures, practice and revision; `!`/`@`/`#` cycle them back. `Space` cycles a topic's status. `p` priority. `s`/`S` time and resume in portside. `r` revise. `t` task, `m` mistake. `a` add child, `A` add subject. `e` rename, `n` notes, `o` resource. `J`/`K` reorder. `x x` delete. `/` filter, `c` clear the filter, `z`/`Z` fold or unfold all |
 | **3 Planner** | `Space` cycles to do → doing → done. `a` add, `b` subtask, `e` edit. `<`/`>` move a day. `s` time. `x x` delete, or skip one occurrence of a repeating task. `X` end a series. `[`/`]` change week, `T` today, `v` month view |
@@ -70,8 +71,8 @@ In the syllabus, `1`–`3` are the progress tracks, so only `4`–`9` and `Tab` 
 | Command | Effect |
 |---|---|
 | `:exam new <preset\|custom> <name> [date]` | Create an exam and switch to it |
-| `:exam use <slug>` · `:exam date <date\|none>` · `:exam rename <name>` | Switch exams, set the date, rename |
-| `:exam merge <preset>` · `:exam rm <slug>` · `:exam` | Add a preset's subjects, delete an exam, list exams |
+| `:exam use <slug>` · `:exam date <date\|none>` · `:exam rename <name>` | Switch exams, set the date, rename. `date` and `rename` act on the active exam, or on another with `exam:<slug>` |
+| `:exam merge <preset>` · `:exam rm <slug>` · `:exam` | Add a preset's subjects, delete an exam, open the exam switcher |
 | `:subject <name>` · `:add <name>` | Add a subject, or a child of the selected node |
 | `:rename <name>` · `:note <text>` | Rename the selection (a syllabus node, or a task in the planner); set notes (`\n` for new lines) |
 | `:res <book\|video\|notes\|dpp\|link> <title> [url]` | Attach a resource to the selected node |

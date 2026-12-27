@@ -67,6 +67,8 @@ pub enum Action {
     Resize,
     Quit,
     Go(Mode),
+    /// Open the exam switcher over the current screen.
+    OpenExams,
 
     SubmitCommand(String),
     ExecuteCommand(Command),

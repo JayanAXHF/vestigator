@@ -22,6 +22,7 @@ const KEYS: &[(&str, &[(&str, &str)])] = &[
         &[
             ("1–9", "switch screen (4–9 in the syllabus)"),
             ("Tab S-Tab", "next / previous screen"),
+            ("E", "switch, add, edit or delete exams"),
             (":", "command line"),
             ("?", "this help"),
             ("R", "reload (re-read portside time)"),
@@ -76,7 +77,7 @@ const COMMANDS: &[(&str, &str)] = &[
     ),
     (
         "exam use|date|rename|merge|rm …",
-        "switch, set date, rename, add a preset, delete",
+        "switch, set date, rename, add a preset, delete; alone, opens E",
     ),
     (
         "subject <name> / add <name>",
