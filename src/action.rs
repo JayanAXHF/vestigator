@@ -69,6 +69,8 @@ pub enum Action {
     Go(Mode),
     /// Open the exam switcher over the current screen.
     OpenExams,
+    /// Open the preset picker over the current screen.
+    OpenPresets,
 
     SubmitCommand(String),
     ExecuteCommand(Command),

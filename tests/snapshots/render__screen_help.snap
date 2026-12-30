@@ -7,38 +7,38 @@ expression: text
   EVERYWHERE                                                  COMMANDS
     1–9         switch screen (4–9 in the syllabus)           :exam new <preset|custom> <name> [date]
     Tab S-Tab   next / previous screen                            create an exam (see :presets)
-    E           switch, add, edit or delete exams             :exam use|date|rename|merge|rm …
-    :           command line                                      switch, set date, rename, add a preset, delete; alone, opens E
-    ?           this help                                     :subject <name> / add <name>
-    R           reload (re-read portside time)                    add a subject / a child of the selection
-    q           back to today; quit from today                :rename <name>  note <text>
-                                                                  rename the selection, set its notes
-  SYLLABUS                                                    :res <book|video|notes|dpp|link> <title> [url]
-    j k g G     move                                              attach a resource
-    h l ⏎ ␣     collapse / expand                             :filter pri:a status:doing <words>
-    1 2 3       cycle lectures / practice / revision (! @ #       filter the syllabus
-    space       topic status                                  :task <title> due: est: at: repeat: until: ch:
-    p           priority A–D                                      add a task
-    s / S       time with portside / resume                   :  repeat:
-    r           add to revision                                   daily, weekdays, weekends, mon,thu, every:3d
-    t m         task / mistake for this chapter               :sub <title>
-    a A e x     add child / subject, rename, delete               subtask of the selected task
-    n o         notes, resource                               :habit <name> every:<rule> target:<n>
-    J K         reorder                                           add a habit
-    / c z Z     filter, clear, fold all, unfold all           :solved <n|+n|-n>  target <n>
-                                                                  this exam's questions today / daily goal (all exams)
-  PLANNER                                                     :method standard|fibonacci|supermemo
-    space       to do → doing → done                              revision ladder for new chapters
-    a b e       add task / subtask, edit                      :mock <name> on:<date> target:<marks>
-    < >         move a day                                        log a mock test
-    s           time with portside                            :score <subject> <got>/<max> att:N cor:N
-    x X         delete (skip occurrence) / end series             score for the selected mock
-    [ ] T v     week, today, month view                       :mistake <kind> <text> ch:<key> mock:<id>
-                                                                  kinds: conceptual calculation silly formula time
-  OTHERS                                                      :theme <name>  rollover <hour>  portside <bin>
-    habits      space/+ log, - undo, a add, x archive             settings
-    questions   +/- one, ]/[ ten, e set                       :export [file]  import <file>
-    revision    enter reviewed, s time, x drop                    JSON backup / restore
-    mocks       a add, s score, m mistake, x delete
-    mistakes    a add, f filter kind, x delete                Dates: today, tomorrow, fri, +3d, 2027-01-22
+    E           switch, add, edit or delete exams             :presets
+    :           command line                                      pick a preset: start an exam or add it to this one
+    ?           this help                                     :exam use|date|rename|merge|rm …
+    R           reload (re-read portside time)                    switch, set date, rename, add a preset, delete; alone, opens E
+    q           back to today; quit from today                :subject <name> / add <name>
+                                                                  add a subject / a child of the selection
+  SYLLABUS                                                    :rename <name>  note <text>
+    j k g G     move                                              rename the selection, set its notes
+    h l ⏎ ␣     collapse / expand                             :res <book|video|notes|dpp|link|problem> <title> [url]
+    1 2 3       cycle lectures / practice / revision (! @ #       attach a resource
+    space       topic status                                  :filter pri:a status:doing <words>
+    p           priority A–D                                      filter the syllabus
+    s / S       time with portside / resume                   :task <title> due: est: at: repeat: until: ch:
+    r           add to revision                                   add a task
+    t m         task / mistake for this chapter               :  repeat:
+    a A e x     add child / subject, rename, delete               daily, weekdays, weekends, mon,thu, every:3d
+    n o         notes, resource                               :sub <title>
+    J K         reorder                                           subtask of the selected task
+    / c z Z     filter, clear, fold all, unfold all           :habit <name> every:<rule> target:<n>
+                                                                  add a habit
+  PLANNER                                                     :solved <n|+n|-n>  target <n>
+    space       to do → doing → done                              this exam's questions today / daily goal (all exams)
+    a b e       add task / subtask, edit                      :method standard|fibonacci|supermemo
+    < >         move a day                                        revision ladder for new chapters
+    s           time with portside                            :mock <name> on:<date> target:<marks>
+    x X         delete (skip occurrence) / end series             log a mock test
+    [ ] T v     week, today, month view                       :score <subject> <got>/<max> att:N cor:N
+                                                                  score for the selected mock
+  OTHERS                                                      :mistake <kind> <text> ch:<key> mock:<id>
+    habits      space/+ log, - undo, a add, x archive             kinds: conceptual calculation silly formula time
+    questions   +/- one, ]/[ ten, e set                       :theme <name>  rollover <hour>  portside <bin>
+    revision    enter reviewed, s time, x drop                    settings
+    mocks       a add, s score, m mistake, x delete           :export [file]  import <file>
+    mistakes    a add, f filter kind, x delete                    JSON backup / restore
  HELP   j/k scroll  q back                                                                                     30m today  ·  D-38

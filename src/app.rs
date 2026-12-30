@@ -21,6 +21,7 @@ use crate::components::help::HelpComponent;
 use crate::components::mistakes::MistakesComponent;
 use crate::components::mocks::MocksComponent;
 use crate::components::planner::PlannerComponent;
+use crate::components::presets::PresetsComponent;
 use crate::components::questions::QuestionsComponent;
 use crate::components::revision::RevisionComponent;
 use crate::components::stats::StatsComponent;
@@ -69,6 +70,7 @@ pub struct App {
     stats: StatsComponent,
     help: HelpComponent,
     exams: ExamsComponent,
+    presets: PresetsComponent,
     command_line: CommandLineComponent,
 
     toast: Option<Toast>,
@@ -121,6 +123,7 @@ impl App {
             stats: StatsComponent::default(),
             help: HelpComponent::default(),
             exams: ExamsComponent::default(),
+            presets: PresetsComponent::default(),
             command_line: CommandLineComponent::default(),
             toast: None,
             pending_launch: None,
@@ -299,7 +302,13 @@ impl App {
             }
             Action::OpenExams => {
                 self.data.load_exam_progress(&self.db)?;
+                self.presets.close();
                 self.exams.open();
+                Ok(None)
+            }
+            Action::OpenPresets => {
+                self.exams.close();
+                self.presets.open();
                 Ok(None)
             }
             Action::Prompt(prefill) => {
@@ -513,6 +522,10 @@ impl App {
             let ctx = ctx!(self);
             return self.exams.handle_key(key, &ctx);
         }
+        if self.presets.is_open() {
+            let ctx = ctx!(self);
+            return self.presets.handle_key(key, &ctx);
+        }
         match key.code {
             KeyCode::Char(':') => return Some(Action::Prompt(String::new())),
             KeyCode::Char('?') => {
@@ -677,6 +690,10 @@ impl App {
         ) {
             self.exams.close();
         }
+        // Merging keeps the preset picker open too, so several presets can go into one exam.
+        if !matches!(cmd, Command::ExamMerge(_) | Command::Presets) {
+            self.presets.close();
+        }
         match cmd {
             Command::Quit => Ok(Some(Action::Quit)),
             Command::Go(Mode::Help) => {
@@ -697,14 +714,7 @@ impl App {
                 self.save_config(format!("Theme: {name}"))
             }
 
-            Command::Presets => {
-                let list: Vec<String> = syllabus::builtin()
-                    .0
-                    .iter()
-                    .map(|p| format!("{} ({} ch)", p.id, p.chapter_count()))
-                    .collect();
-                Self::toast(ToastKind::Info, format!("Presets: {}", list.join(", ")))
-            }
+            Command::Presets => Ok(Some(Action::OpenPresets)),
             Command::ExamNew { preset, name, date } => {
                 let preset = match preset {
                     Some(id) => Some(syllabus::find_builtin(&id).ok_or_else(|| {
@@ -1124,6 +1134,9 @@ impl App {
         let (label, hints) = if self.exams.is_open() {
             self.exams.render(main, buf, &ctx);
             ("exams", self.exams.hints(&ctx))
+        } else if self.presets.is_open() {
+            self.presets.render(main, buf, &ctx);
+            ("presets", self.presets.hints(&ctx))
         } else {
             (screen.label(), component.hints(&ctx))
         };
@@ -1162,6 +1175,10 @@ impl App {
 
     pub fn exams_open(&self) -> bool {
         self.exams.is_open()
+    }
+
+    pub fn presets_open(&self) -> bool {
+        self.presets.is_open()
     }
 
     /// Test hooks.
@@ -1476,6 +1493,52 @@ mod tests {
         key(&mut a, KeyCode::Enter);
         assert!(!a.exams_open());
         assert_eq!(a.data().exam_slug(), Some("new"));
+    }
+
+    #[test]
+    fn presets_create_and_merge() {
+        let mut a = app();
+        cmd(&mut a, "presets");
+        assert!(a.presets_open());
+        // Without an exam there is nothing to merge into.
+        typed(&mut a, "m");
+        assert!(a.toast_is_error());
+        assert!(a.presets_open());
+
+        // Enter prompts for the name; leaving the prompt comes back to the list.
+        key(&mut a, KeyCode::Enter);
+        assert_eq!(a.mode(), Mode::CommandLine);
+        key(&mut a, KeyCode::Esc);
+        assert!(a.presets_open());
+        assert_ne!(a.mode(), Mode::CommandLine);
+
+        // The last row is a blank exam.
+        typed(&mut a, "G");
+        key(&mut a, KeyCode::Enter);
+        typed(&mut a, "Mine");
+        key(&mut a, KeyCode::Enter);
+        assert!(!a.presets_open());
+        assert_eq!(a.data().exam_slug(), Some("mine"));
+        assert_eq!(a.mode(), Mode::Syllabus);
+        assert!(a.data().tree.children(None).next().is_none());
+
+        // `m` adds the highlighted preset to the active exam and stays open for another.
+        typed(&mut a, ":");
+        typed(&mut a, "presets");
+        key(&mut a, KeyCode::Enter);
+        typed(&mut a, "Gm");
+        assert!(a.data().tree.children(None).next().is_none());
+        typed(&mut a, "km");
+        assert!(!a.toast_is_error(), "{:?}", a.toast_message());
+        assert!(a.presets_open());
+        assert!(a.data().tree.children(None).next().is_some());
+
+        // The two popups replace each other.
+        typed(&mut a, "q");
+        assert!(!a.presets_open());
+        typed(&mut a, "E");
+        cmd(&mut a, "presets");
+        assert!(a.presets_open() && !a.exams_open());
     }
 
     #[test]

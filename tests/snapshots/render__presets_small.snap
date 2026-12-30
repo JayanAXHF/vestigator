@@ -1,0 +1,16 @@
+---
+source: tests/render.rs
+expression: "draw(&mut app, 50, 12)"
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 pl
+
+  ▌
+  ▌ PRESETS   6
+  ▌
+  ▌   NEET UG (PCB)  80 chapters         neet
+  ▌   Physics by NCERT Class 11 and 12 chapt…
+  ▌
+  ▌ ▌ Blank exam                       custom
+  ▌ ▌ No subjects yet; add your own with A o…
+  ▌
+ PRESETS   ⏎ new exam  q close 30m today  ·  D-38

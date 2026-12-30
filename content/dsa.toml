@@ -1,0 +1,1886 @@
+id = "dsa"
+name = "DSA & Competitive Programming (Beginner → ICPC → Beyond)"
+description = "Data structures, algorithms and contest skills in five tiers: Foundations, Core, Advanced, ICPC and Beyond. Each chapter comes with a tutorial and problems to solve. Priority A is core to its tier and D is niche. Lectures = learn the idea, Practice = solve the problems, Revision = come back later."
+
+# Rough Codeforces ratings per tier: Foundations < 1200, Core 1200–1700, Advanced 1700–2200,
+# ICPC 2200–2600 (regionals to World Finals), Beyond 2600+.
+#
+# Shorthand used in titles: CPH = Competitive Programmer's Handbook (Laaksonen, free PDF),
+# CPA = cp-algorithms.com, USACO = usaco.guide, ACL = AtCoder Library Practice Contest,
+# LC = Library Checker (judge.yosupo.jp).
+
+# ======================================================================== Foundations
+
+[[subject]]
+key = "found"
+name = "Foundations"
+
+[[subject.unit]]
+name = "Getting Started"
+
+[[subject.unit.chapter]]
+key = "complexity"
+name = "Complexity & Big-O"
+priority = "A"
+topics = ["Time vs input size", "Amortised intuition", "Estimating operations from constraints"]
+resource = [
+  { kind = "book", title = "CPH ch. 2 Time complexity", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Time Complexity", url = "https://usaco.guide/bronze/time-comp" },
+  { kind = "problem", title = "CSES 1068 Weird Algorithm", url = "https://cses.fi/problemset/task/1068" },
+  { kind = "problem", title = "CSES 1083 Missing Number", url = "https://cses.fi/problemset/task/1083" },
+]
+
+[[subject.unit.chapter]]
+key = "cpp-and-stl"
+name = "C++ for CP & STL"
+priority = "A"
+topics = ["Fast I/O", "vector, pair, sort", "set, map, multiset", "Templates and macros"]
+resource = [
+  { kind = "book", title = "CPH ch. 1 Introduction", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Data Types & Input/Output", url = "https://usaco.guide/general/input-output" },
+  { kind = "problem", title = "CSES 1069 Repetitions", url = "https://cses.fi/problemset/task/1069" },
+  { kind = "problem", title = "CSES 1094 Increasing Array", url = "https://cses.fi/problemset/task/1094" },
+]
+
+[[subject.unit.chapter]]
+key = "debugging-and-stress-testing"
+name = "Debugging & Stress Testing"
+priority = "B"
+topics = ["Brute force vs solution", "Random test generators", "Assertions and sanitizers"]
+resource = [
+  { kind = "notes", title = "USACO: Debugging C++", url = "https://usaco.guide/general/debugging-cpp" },
+  { kind = "notes", title = "USACO: Debugging Checklist", url = "https://usaco.guide/general/debugging-checklist" },
+  { kind = "problem", title = "CSES 1070 Permutations", url = "https://cses.fi/problemset/task/1070" },
+]
+
+[[subject.unit.chapter]]
+key = "reading-problems-and-judges"
+name = "Reading Problems & Judges"
+priority = "B"
+topics = ["Verdicts: AC, WA, TLE, MLE, RE", "Constraints to complexity", "Edge cases and overflow"]
+resource = [
+  { kind = "notes", title = "USACO: Contest Strategy", url = "https://usaco.guide/general/contest-strategy" },
+  { kind = "link", title = "Codeforces problemset", url = "https://codeforces.com/problemset" },
+  { kind = "problem", title = "CSES 1071 Number Spiral", url = "https://cses.fi/problemset/task/1071" },
+]
+
+[[subject.unit]]
+name = "Basic Techniques"
+
+[[subject.unit.chapter]]
+key = "simulation"
+name = "Simulation & Implementation"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Simulation", url = "https://usaco.guide/bronze/simulation" },
+  { kind = "problem", title = "CSES 1754 Coin Piles", url = "https://cses.fi/problemset/task/1754" },
+  { kind = "problem", title = "CSES 1755 Palindrome Reorder", url = "https://cses.fi/problemset/task/1755" },
+]
+
+[[subject.unit.chapter]]
+key = "complete-search"
+name = "Complete Search / Brute Force"
+priority = "A"
+topics = [
+  "Generating subsets",
+  "Generating permutations",
+  { name = "Backtracking", resource = [{ kind = "problem", title = "CSES 1624 Chessboard and Queens", url = "https://cses.fi/problemset/task/1624" }] },
+]
+resource = [
+  { kind = "book", title = "CPH ch. 5 Complete search", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Basic Complete Search", url = "https://usaco.guide/bronze/intro-complete" },
+  { kind = "problem", title = "CSES 1623 Apple Division", url = "https://cses.fi/problemset/task/1623" },
+  { kind = "problem", title = "CSES 1622 Creating Strings", url = "https://cses.fi/problemset/task/1622" },
+]
+
+[[subject.unit.chapter]]
+key = "recursion"
+name = "Recursion"
+priority = "A"
+resource = [
+  { kind = "book", title = "Erickson, Algorithms ch. 1 Recursion", url = "https://jeffe.cs.illinois.edu/teaching/algorithms/" },
+  { kind = "problem", title = "CSES 2165 Tower of Hanoi", url = "https://cses.fi/problemset/task/2165" },
+  { kind = "problem", title = "CSES 2205 Gray Code", url = "https://cses.fi/problemset/task/2205" },
+]
+
+[[subject.unit.chapter]]
+key = "sorting"
+name = "Sorting & Custom Comparators"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 3 Sorting", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Introduction to Sorting", url = "https://usaco.guide/bronze/intro-sorting" },
+  { kind = "notes", title = "USACO: Custom Comparators", url = "https://usaco.guide/silver/sorting-custom" },
+  { kind = "problem", title = "CSES 1621 Distinct Numbers", url = "https://cses.fi/problemset/task/1621" },
+  { kind = "problem", title = "CSES 1074 Stick Lengths", url = "https://cses.fi/problemset/task/1074" },
+]
+
+[[subject.unit.chapter]]
+key = "prefix-sums"
+name = "Prefix Sums & Difference Arrays"
+priority = "A"
+topics = [
+  "1D prefix sums",
+  { name = "2D prefix sums", resource = [{ kind = "problem", title = "CSES 1652 Forest Queries", url = "https://cses.fi/problemset/task/1652" }] },
+  "Difference arrays",
+]
+resource = [
+  { kind = "notes", title = "USACO: Introduction to Prefix Sums", url = "https://usaco.guide/silver/prefix-sums" },
+  { kind = "problem", title = "CSES 1646 Static Range Sum Queries", url = "https://cses.fi/problemset/task/1646" },
+  { kind = "problem", title = "CSES 1662 Subarray Divisibility", url = "https://cses.fi/problemset/task/1662" },
+]
+
+[[subject.unit.chapter]]
+key = "two-pointers"
+name = "Two Pointers & Sliding Window"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Two Pointers", url = "https://usaco.guide/silver/two-pointers" },
+  { kind = "problem", title = "CSES 1640 Sum of Two Values", url = "https://cses.fi/problemset/task/1640" },
+  { kind = "problem", title = "CSES 1660 Subarray Sums I", url = "https://cses.fi/problemset/task/1660" },
+  { kind = "problem", title = "CSES 3220 Sliding Window Sum", url = "https://cses.fi/problemset/task/3220" },
+]
+
+[[subject.unit.chapter]]
+key = "bit-manipulation"
+name = "Bit Manipulation Basics"
+priority = "B"
+topics = ["Masks and shifts", "Popcount and lowest set bit", "XOR tricks"]
+resource = [
+  { kind = "book", title = "CPH ch. 10 Bit manipulation", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Bit manipulation", url = "https://cp-algorithms.com/algebra/bit-manipulation.html" },
+  { kind = "problem", title = "CSES 1146 Counting Bits", url = "https://cses.fi/problemset/task/1146" },
+  { kind = "problem", title = "CSES 1617 Bit Strings", url = "https://cses.fi/problemset/task/1617" },
+]
+
+[[subject.unit]]
+name = "Basic Data Structures"
+
+[[subject.unit.chapter]]
+key = "arrays-and-strings"
+name = "Arrays & Strings"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 4 Data structures", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "LeetCode 1 Two Sum", url = "https://leetcode.com/problems/two-sum/" },
+  { kind = "problem", title = "CSES 1743 String Reorder", url = "https://cses.fi/problemset/task/1743" },
+]
+
+[[subject.unit.chapter]]
+key = "stack-queue-deque"
+name = "Stack, Queue, Deque"
+priority = "A"
+topics = [
+  { name = "Monotonic stack", resource = [{ kind = "problem", title = "CSES 1645 Nearest Smaller Values", url = "https://cses.fi/problemset/task/1645" }] },
+  { name = "Monotonic queue", resource = [{ kind = "problem", title = "CSES 3221 Sliding Window Minimum", url = "https://cses.fi/problemset/task/3221" }] },
+]
+resource = [
+  { kind = "notes", title = "CPA: Minimum stack / minimum queue", url = "https://cp-algorithms.com/data_structures/stack_queue_modification.html" },
+  { kind = "problem", title = "LeetCode 20 Valid Parentheses", url = "https://leetcode.com/problems/valid-parentheses/" },
+]
+
+[[subject.unit.chapter]]
+key = "hash-maps-and-sets"
+name = "Hash Maps & Sets"
+priority = "A"
+topics = ["Ordered vs unordered", "Anti-hash tests and custom hashes"]
+resource = [
+  { kind = "notes", title = "USACO: Introduction to Sets & Maps", url = "https://usaco.guide/bronze/intro-sets" },
+  { kind = "problem", title = "CSES 1091 Concert Tickets", url = "https://cses.fi/problemset/task/1091" },
+  { kind = "problem", title = "CSES 1141 Playlist", url = "https://cses.fi/problemset/task/1141" },
+]
+
+[[subject.unit.chapter]]
+key = "linked-lists"
+name = "Linked Lists"
+priority = "C"
+resource = [
+  { kind = "link", title = "VisuAlgo: Linked List", url = "https://visualgo.net/en/list" },
+  { kind = "problem", title = "LeetCode 206 Reverse Linked List", url = "https://leetcode.com/problems/reverse-linked-list/" },
+  { kind = "problem", title = "CSES 2162 Josephus Problem I", url = "https://cses.fi/problemset/task/2162" },
+]
+
+[[subject.unit.chapter]]
+key = "heaps"
+name = "Heaps / Priority Queue"
+priority = "A"
+resource = [
+  { kind = "link", title = "VisuAlgo: Binary Heap", url = "https://visualgo.net/en/heap" },
+  { kind = "problem", title = "CSES 1164 Room Allocation", url = "https://cses.fi/problemset/task/1164" },
+  { kind = "problem", title = "CSES 1630 Tasks and Deadlines", url = "https://cses.fi/problemset/task/1630" },
+]
+
+[[subject.unit]]
+name = "Basic Math"
+
+[[subject.unit.chapter]]
+key = "gcd-lcm"
+name = "Divisibility, GCD & LCM"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Euclidean algorithm", url = "https://cp-algorithms.com/algebra/euclid-algorithm.html" },
+  { kind = "problem", title = "CSES 1081 Common Divisors", url = "https://cses.fi/problemset/task/1081" },
+  { kind = "problem", title = "CSES 1713 Counting Divisors", url = "https://cses.fi/problemset/task/1713" },
+]
+
+[[subject.unit.chapter]]
+key = "primes-and-sieve"
+name = "Primes & Sieve of Eratosthenes"
+priority = "A"
+topics = ["Trial division", "Sieve of Eratosthenes", "Linear sieve and smallest prime factor"]
+resource = [
+  { kind = "notes", title = "CPA: Sieve of Eratosthenes", url = "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html" },
+  { kind = "notes", title = "USACO: Divisibility", url = "https://usaco.guide/gold/divisibility" },
+  { kind = "problem", title = "CSES 3396 Next Prime", url = "https://cses.fi/problemset/task/3396" },
+]
+
+[[subject.unit.chapter]]
+key = "modular-arithmetic"
+name = "Modular Arithmetic"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Modular Arithmetic", url = "https://usaco.guide/gold/modular" },
+  { kind = "problem", title = "CSES 1618 Trailing Zeros", url = "https://cses.fi/problemset/task/1618" },
+  { kind = "problem", title = "CSES 1095 Exponentiation", url = "https://cses.fi/problemset/task/1095" },
+]
+
+[[subject.unit.chapter]]
+key = "basic-counting"
+name = "Basic Counting"
+priority = "B"
+resource = [
+  { kind = "book", title = "CPH ch. 22 Combinatorics", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "CSES 1072 Two Knights", url = "https://cses.fi/problemset/task/1072" },
+  { kind = "problem", title = "CSES 1092 Two Sets", url = "https://cses.fi/problemset/task/1092" },
+]
+
+# ======================================================================== Core
+
+[[subject]]
+key = "core"
+name = "Core"
+
+[[subject.unit]]
+name = "Searching & Greedy"
+
+[[subject.unit.chapter]]
+key = "binary-search"
+name = "Binary Search"
+priority = "A"
+topics = [
+  "On sorted arrays",
+  "lower_bound and upper_bound",
+  { name = "Binary search on the answer", resource = [{ kind = "problem", title = "CSES 1620 Factory Machines", url = "https://cses.fi/problemset/task/1620" }] },
+]
+resource = [
+  { kind = "notes", title = "CPA: Binary search", url = "https://cp-algorithms.com/num_methods/binary_search.html" },
+  { kind = "notes", title = "USACO: Binary Search", url = "https://usaco.guide/silver/binary-search" },
+  { kind = "problem", title = "CSES 1085 Array Division", url = "https://cses.fi/problemset/task/1085" },
+]
+
+[[subject.unit.chapter]]
+key = "greedy"
+name = "Greedy & Exchange Arguments"
+priority = "A"
+topics = [
+  { name = "Interval scheduling", resource = [{ kind = "problem", title = "CSES 1629 Movie Festival", url = "https://cses.fi/problemset/task/1629" }] },
+  "Sorting by a key",
+  "Exchange arguments",
+]
+resource = [
+  { kind = "book", title = "CPH ch. 6 Greedy algorithms", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Greedy Algorithms with Sorting", url = "https://usaco.guide/silver/greedy-sorting" },
+  { kind = "problem", title = "CSES 1090 Ferris Wheel", url = "https://cses.fi/problemset/task/1090" },
+  { kind = "problem", title = "CSES 2183 Missing Coin Sum", url = "https://cses.fi/problemset/task/2183" },
+]
+
+[[subject.unit.chapter]]
+key = "sweep-line"
+name = "Sweep Line & Events"
+priority = "B"
+resource = [
+  { kind = "book", title = "CPH ch. 30 Sweep line algorithms", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "CSES 1619 Restaurant Customers", url = "https://cses.fi/problemset/task/1619" },
+  { kind = "problem", title = "CSES 2168 Nested Ranges Check", url = "https://cses.fi/problemset/task/2168" },
+]
+
+[[subject.unit.chapter]]
+key = "ternary-search"
+name = "Ternary Search"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Ternary search", url = "https://cp-algorithms.com/num_methods/ternary_search.html" },
+  { kind = "problem", title = "Codeforces 578C Weakness and Poorness", url = "https://codeforces.com/problemset/problem/578/C" },
+]
+
+[[subject.unit]]
+name = "Graphs I"
+
+[[subject.unit.chapter]]
+key = "graph-representation"
+name = "Graph Representation"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 11 Basics of graphs", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Graph Traversal", url = "https://usaco.guide/silver/graph-traversal" },
+  { kind = "problem", title = "CSES 1666 Building Roads", url = "https://cses.fi/problemset/task/1666" },
+]
+
+[[subject.unit.chapter]]
+key = "dfs-and-bfs"
+name = "DFS & BFS"
+priority = "A"
+topics = [
+  { name = "Flood fill", resource = [{ kind = "problem", title = "CSES 1192 Counting Rooms", url = "https://cses.fi/problemset/task/1192" }] },
+  { name = "Grid BFS with path recovery", resource = [{ kind = "problem", title = "CSES 1193 Labyrinth", url = "https://cses.fi/problemset/task/1193" }] },
+  "Connected components",
+  { name = "Multi-source BFS", resource = [{ kind = "problem", title = "CSES 1194 Monsters", url = "https://cses.fi/problemset/task/1194" }] },
+]
+resource = [
+  { kind = "book", title = "CPH ch. 12 Graph traversal", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Breadth-first search", url = "https://cp-algorithms.com/graph/breadth-first-search.html" },
+  { kind = "notes", title = "CPA: Depth-first search", url = "https://cp-algorithms.com/graph/depth-first-search.html" },
+  { kind = "problem", title = "CSES 1667 Message Route", url = "https://cses.fi/problemset/task/1667" },
+]
+
+[[subject.unit.chapter]]
+key = "topological-sort"
+name = "Topological Sort & DAGs"
+priority = "A"
+topics = [
+  "Kahn's algorithm",
+  { name = "DP on a DAG", resource = [{ kind = "problem", title = "CSES 1681 Game Routes", url = "https://cses.fi/problemset/task/1681" }] },
+]
+resource = [
+  { kind = "notes", title = "CPA: Topological sorting", url = "https://cp-algorithms.com/graph/topological-sort.html" },
+  { kind = "notes", title = "USACO: Topological Sort", url = "https://usaco.guide/gold/toposort" },
+  { kind = "problem", title = "CSES 1679 Course Schedule", url = "https://cses.fi/problemset/task/1679" },
+  { kind = "problem", title = "CSES 1680 Longest Flight Route", url = "https://cses.fi/problemset/task/1680" },
+]
+
+[[subject.unit.chapter]]
+key = "dsu"
+name = "Disjoint Set Union"
+priority = "A"
+topics = ["Path compression", "Union by size or rank"]
+resource = [
+  { kind = "notes", title = "CPA: Disjoint Set Union", url = "https://cp-algorithms.com/data_structures/disjoint_set_union.html" },
+  { kind = "notes", title = "USACO: Disjoint Set Union", url = "https://usaco.guide/gold/dsu" },
+  { kind = "problem", title = "CSES 1676 Road Construction", url = "https://cses.fi/problemset/task/1676" },
+  { kind = "problem", title = "ACL A Disjoint Set Union", url = "https://atcoder.jp/contests/practice2/tasks/practice2_a" },
+]
+
+[[subject.unit.chapter]]
+key = "shortest-paths"
+name = "Shortest Paths"
+priority = "A"
+topics = [
+  { name = "Dijkstra", resource = [{ kind = "problem", title = "CSES 1671 Shortest Routes I", url = "https://cses.fi/problemset/task/1671" }] },
+  { name = "Bellman–Ford", resource = [{ kind = "problem", title = "CSES 1673 High Score", url = "https://cses.fi/problemset/task/1673" }] },
+  { name = "Floyd–Warshall", resource = [{ kind = "problem", title = "CSES 1672 Shortest Routes II", url = "https://cses.fi/problemset/task/1672" }] },
+  { name = "0-1 BFS", resource = [{ kind = "notes", title = "CPA: 0-1 BFS", url = "https://cp-algorithms.com/graph/01_bfs.html" }] },
+]
+resource = [
+  { kind = "book", title = "CPH ch. 13 Shortest paths", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Dijkstra", url = "https://cp-algorithms.com/graph/dijkstra.html" },
+  { kind = "notes", title = "USACO: Shortest Paths with Non-Negative Edge Weights", url = "https://usaco.guide/gold/shortest-paths" },
+  { kind = "problem", title = "CSES 1195 Flight Discount", url = "https://cses.fi/problemset/task/1195" },
+]
+
+[[subject.unit.chapter]]
+key = "mst"
+name = "Minimum Spanning Tree"
+priority = "A"
+topics = ["Kruskal", "Prim"]
+resource = [
+  { kind = "book", title = "CPH ch. 15 Spanning trees", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Kruskal with DSU", url = "https://cp-algorithms.com/graph/mst_kruskal_with_dsu.html" },
+  { kind = "notes", title = "USACO: Minimum Spanning Trees", url = "https://usaco.guide/gold/mst" },
+  { kind = "problem", title = "CSES 1675 Road Reparation", url = "https://cses.fi/problemset/task/1675" },
+]
+
+[[subject.unit.chapter]]
+key = "bipartite-and-cycles"
+name = "Bipartite Check & Cycle Detection"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Bipartite check", url = "https://cp-algorithms.com/graph/bipartite-check.html" },
+  { kind = "notes", title = "CPA: Finding a cycle", url = "https://cp-algorithms.com/graph/finding-cycle.html" },
+  { kind = "problem", title = "CSES 1668 Building Teams", url = "https://cses.fi/problemset/task/1668" },
+  { kind = "problem", title = "CSES 1669 Round Trip", url = "https://cses.fi/problemset/task/1669" },
+  { kind = "problem", title = "CSES 1678 Round Trip II", url = "https://cses.fi/problemset/task/1678" },
+]
+
+[[subject.unit]]
+name = "Trees I"
+
+[[subject.unit.chapter]]
+key = "tree-traversal"
+name = "Tree Traversal & Subtree Sizes"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 14 Tree algorithms", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Introduction to Tree Algorithms", url = "https://usaco.guide/silver/intro-tree" },
+  { kind = "problem", title = "CSES 1674 Subordinates", url = "https://cses.fi/problemset/task/1674" },
+]
+
+[[subject.unit.chapter]]
+key = "tree-diameter"
+name = "Tree Diameter & Centre"
+priority = "B"
+resource = [
+  { kind = "book", title = "CPH ch. 14 Tree algorithms", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "CSES 1131 Tree Diameter", url = "https://cses.fi/problemset/task/1131" },
+  { kind = "problem", title = "CSES 1132 Tree Distances I", url = "https://cses.fi/problemset/task/1132" },
+]
+
+[[subject.unit.chapter]]
+key = "lca"
+name = "LCA with Binary Lifting"
+priority = "A"
+topics = [
+  { name = "k-th ancestor", resource = [{ kind = "problem", title = "CSES 1687 Company Queries I", url = "https://cses.fi/problemset/task/1687" }] },
+  "LCA by lifting both nodes",
+  { name = "Distances via LCA", resource = [{ kind = "problem", title = "CSES 1135 Distance Queries", url = "https://cses.fi/problemset/task/1135" }] },
+]
+resource = [
+  { kind = "book", title = "CPH ch. 18 Tree queries", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: LCA with binary lifting", url = "https://cp-algorithms.com/graph/lca_binary_lifting.html" },
+  { kind = "problem", title = "CSES 1688 Company Queries II", url = "https://cses.fi/problemset/task/1688" },
+]
+
+[[subject.unit.chapter]]
+key = "euler-tour"
+name = "Euler Tour / Flattening"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Euler Tour Technique", url = "https://usaco.guide/gold/tree-euler" },
+  { kind = "problem", title = "CSES 1137 Subtree Queries", url = "https://cses.fi/problemset/task/1137" },
+  { kind = "problem", title = "CSES 1138 Path Queries", url = "https://cses.fi/problemset/task/1138" },
+]
+
+[[subject.unit]]
+name = "Dynamic Programming I"
+
+[[subject.unit.chapter]]
+key = "dp-fundamentals"
+name = "DP Fundamentals"
+priority = "A"
+topics = ["States and transitions", "Memoisation vs tabulation", "Counting vs optimising"]
+resource = [
+  { kind = "book", title = "CPH ch. 7 Dynamic programming", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Introduction to DP", url = "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html" },
+  { kind = "notes", title = "USACO: Introduction to DP", url = "https://usaco.guide/gold/intro-dp" },
+  { kind = "problem", title = "AtCoder DP A Frog 1", url = "https://atcoder.jp/contests/dp/tasks/dp_a" },
+  { kind = "problem", title = "AtCoder DP C Vacation", url = "https://atcoder.jp/contests/dp/tasks/dp_c" },
+  { kind = "problem", title = "CSES 1633 Dice Combinations", url = "https://cses.fi/problemset/task/1633" },
+  { kind = "problem", title = "CSES 1634 Minimizing Coins", url = "https://cses.fi/problemset/task/1634" },
+]
+
+[[subject.unit.chapter]]
+key = "knapsack"
+name = "Knapsack"
+priority = "A"
+topics = [
+  { name = "0/1 knapsack", resource = [{ kind = "problem", title = "AtCoder DP D Knapsack 1", url = "https://atcoder.jp/contests/dp/tasks/dp_d" }] },
+  { name = "Knapsack by value", resource = [{ kind = "problem", title = "AtCoder DP E Knapsack 2", url = "https://atcoder.jp/contests/dp/tasks/dp_e" }] },
+  { name = "Unbounded knapsack and coin change", resource = [{ kind = "problem", title = "CSES 1636 Coin Combinations II", url = "https://cses.fi/problemset/task/1636" }] },
+  "Bounded knapsack",
+]
+resource = [
+  { kind = "notes", title = "CPA: Knapsack", url = "https://cp-algorithms.com/dynamic_programming/knapsack.html" },
+  { kind = "notes", title = "USACO: Knapsack DP", url = "https://usaco.guide/gold/knapsack" },
+  { kind = "problem", title = "CSES 1158 Book Shop", url = "https://cses.fi/problemset/task/1158" },
+  { kind = "problem", title = "CSES 1745 Money Sums", url = "https://cses.fi/problemset/task/1745" },
+]
+
+[[subject.unit.chapter]]
+key = "grid-dp"
+name = "Grid DP"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Paths on Grids", url = "https://usaco.guide/gold/paths-grids" },
+  { kind = "problem", title = "AtCoder DP H Grid 1", url = "https://atcoder.jp/contests/dp/tasks/dp_h" },
+  { kind = "problem", title = "CSES 1638 Grid Paths I", url = "https://cses.fi/problemset/task/1638" },
+]
+
+[[subject.unit.chapter]]
+key = "lis"
+name = "Longest Increasing Subsequence"
+priority = "A"
+topics = ["O(n²) DP", "O(n log n) with patience sorting", "Counting LIS"]
+resource = [
+  { kind = "notes", title = "CPA: Longest increasing subsequence", url = "https://cp-algorithms.com/sequences/longest_increasing_subsequence.html" },
+  { kind = "notes", title = "USACO: Longest Increasing Subsequence", url = "https://usaco.guide/gold/lis" },
+  { kind = "problem", title = "CSES 1145 Increasing Subsequence", url = "https://cses.fi/problemset/task/1145" },
+]
+
+[[subject.unit.chapter]]
+key = "lcs-and-edit-distance"
+name = "LCS & Edit Distance"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 7 Dynamic programming", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "AtCoder DP F LCS", url = "https://atcoder.jp/contests/dp/tasks/dp_f" },
+  { kind = "problem", title = "CSES 1639 Edit Distance", url = "https://cses.fi/problemset/task/1639" },
+  { kind = "problem", title = "CSES 3403 Longest Common Subsequence", url = "https://cses.fi/problemset/task/3403" },
+]
+
+[[subject.unit.chapter]]
+key = "interval-dp"
+name = "Interval DP"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Range DP", url = "https://usaco.guide/gold/dp-ranges" },
+  { kind = "problem", title = "AtCoder DP L Deque", url = "https://atcoder.jp/contests/dp/tasks/dp_l" },
+  { kind = "problem", title = "AtCoder DP N Slimes", url = "https://atcoder.jp/contests/dp/tasks/dp_n" },
+  { kind = "problem", title = "CSES 1097 Removal Game", url = "https://cses.fi/problemset/task/1097" },
+]
+
+[[subject.unit.chapter]]
+key = "bitmask-dp-intro"
+name = "Bitmask DP Intro"
+priority = "B"
+topics = [
+  { name = "TSP-style DP over subsets", resource = [{ kind = "problem", title = "CSES 1690 Hamiltonian Flights", url = "https://cses.fi/problemset/task/1690" }] },
+]
+resource = [
+  { kind = "notes", title = "USACO: Bitmask DP", url = "https://usaco.guide/gold/dp-bitmasks" },
+  { kind = "problem", title = "AtCoder DP O Matching", url = "https://atcoder.jp/contests/dp/tasks/dp_o" },
+  { kind = "problem", title = "CSES 1653 Elevator Rides", url = "https://cses.fi/problemset/task/1653" },
+]
+
+[[subject.unit.chapter]]
+key = "tree-dp-intro"
+name = "DP on Trees Intro"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: DP on Trees", url = "https://usaco.guide/gold/dp-trees" },
+  { kind = "problem", title = "AtCoder DP P Independent Set", url = "https://atcoder.jp/contests/dp/tasks/dp_p" },
+  { kind = "problem", title = "CSES 1130 Tree Matching", url = "https://cses.fi/problemset/task/1130" },
+]
+
+[[subject.unit]]
+name = "Range Queries I"
+
+[[subject.unit.chapter]]
+key = "sparse-table"
+name = "Sparse Table"
+priority = "B"
+resource = [
+  { kind = "book", title = "CPH ch. 9 Range queries", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Sparse Table", url = "https://cp-algorithms.com/data_structures/sparse-table.html" },
+  { kind = "problem", title = "CSES 1647 Static Range Minimum Queries", url = "https://cses.fi/problemset/task/1647" },
+]
+
+[[subject.unit.chapter]]
+key = "fenwick-tree"
+name = "Fenwick Tree"
+priority = "A"
+topics = ["Point update, prefix query", "Range update, point query"]
+resource = [
+  { kind = "notes", title = "CPA: Fenwick Tree", url = "https://cp-algorithms.com/data_structures/fenwick.html" },
+  { kind = "notes", title = "USACO: Point Update Range Sum", url = "https://usaco.guide/gold/PURS" },
+  { kind = "problem", title = "ACL B Fenwick Tree", url = "https://atcoder.jp/contests/practice2/tasks/practice2_b" },
+  { kind = "problem", title = "CSES 1651 Range Update Queries", url = "https://cses.fi/problemset/task/1651" },
+]
+
+[[subject.unit.chapter]]
+key = "segment-tree"
+name = "Segment Tree"
+priority = "A"
+topics = [
+  { name = "Point update, range query", resource = [{ kind = "problem", title = "CSES 1649 Dynamic Range Minimum Queries", url = "https://cses.fi/problemset/task/1649" }] },
+  { name = "Combining nodes (max subarray sum)", resource = [{ kind = "problem", title = "CSES 1190 Subarray Sum Queries", url = "https://cses.fi/problemset/task/1190" }] },
+  { name = "Descending the tree", resource = [{ kind = "problem", title = "CSES 1143 Hotel Queries", url = "https://cses.fi/problemset/task/1143" }] },
+]
+resource = [
+  { kind = "notes", title = "CPA: Segment Tree", url = "https://cp-algorithms.com/data_structures/segment_tree.html" },
+  { kind = "notes", title = "Codeforces EDU: Segment Tree, part 1", url = "https://codeforces.com/edu/course/2/lesson/4" },
+  { kind = "problem", title = "CSES 1648 Dynamic Range Sum Queries", url = "https://cses.fi/problemset/task/1648" },
+  { kind = "problem", title = "ACL J Segment Tree", url = "https://atcoder.jp/contests/practice2/tasks/practice2_j" },
+]
+
+[[subject.unit]]
+name = "Number Theory & Combinatorics I"
+
+[[subject.unit.chapter]]
+key = "fast-exponentiation"
+name = "Fast Exponentiation"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Binary exponentiation", url = "https://cp-algorithms.com/algebra/binary-exp.html" },
+  { kind = "problem", title = "CSES 1095 Exponentiation", url = "https://cses.fi/problemset/task/1095" },
+  { kind = "problem", title = "CSES 1712 Exponentiation II", url = "https://cses.fi/problemset/task/1712" },
+]
+
+[[subject.unit.chapter]]
+key = "modular-inverse"
+name = "Modular Inverse & Fermat"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 21 Number theory", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Modular inverse", url = "https://cp-algorithms.com/algebra/module-inverse.html" },
+  { kind = "problem", title = "CSES 1082 Sum of Divisors", url = "https://cses.fi/problemset/task/1082" },
+  { kind = "problem", title = "CSES 2182 Divisor Analysis", url = "https://cses.fi/problemset/task/2182" },
+]
+
+[[subject.unit.chapter]]
+key = "binomial-coefficients"
+name = "nCr mod p & Factorials"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Binomial coefficients", url = "https://cp-algorithms.com/combinatorics/binomial-coefficients.html" },
+  { kind = "notes", title = "USACO: Combinatorics", url = "https://usaco.guide/gold/combo" },
+  { kind = "problem", title = "CSES 1079 Binomial Coefficients", url = "https://cses.fi/problemset/task/1079" },
+  { kind = "problem", title = "CSES 1715 Creating Strings II", url = "https://cses.fi/problemset/task/1715" },
+  { kind = "problem", title = "CSES 1716 Distributing Apples", url = "https://cses.fi/problemset/task/1716" },
+]
+
+[[subject.unit.chapter]]
+key = "inclusion-exclusion"
+name = "Inclusion–Exclusion"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Inclusion–exclusion principle", url = "https://cp-algorithms.com/combinatorics/inclusion-exclusion.html" },
+  { kind = "problem", title = "CSES 2185 Prime Multiples", url = "https://cses.fi/problemset/task/2185" },
+  { kind = "problem", title = "CSES 2417 Counting Coprime Pairs", url = "https://cses.fi/problemset/task/2417" },
+]
+
+[[subject.unit.chapter]]
+key = "euler-totient"
+name = "Euler's Totient"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Euler's totient function", url = "https://cp-algorithms.com/algebra/phi-function.html" },
+  { kind = "problem", title = "Codeforces 1295D Same GCDs", url = "https://codeforces.com/problemset/problem/1295/D" },
+]
+
+[[subject.unit]]
+name = "Strings I"
+
+[[subject.unit.chapter]]
+key = "string-hashing"
+name = "String Hashing"
+priority = "A"
+topics = ["Polynomial rolling hash", "Double hashing and anti-hash tests"]
+resource = [
+  { kind = "notes", title = "CPA: String hashing", url = "https://cp-algorithms.com/string/string-hashing.html" },
+  { kind = "notes", title = "USACO: String Hashing", url = "https://usaco.guide/gold/hashing" },
+  { kind = "problem", title = "CSES 1753 String Matching", url = "https://cses.fi/problemset/task/1753" },
+  { kind = "problem", title = "CSES 2420 Palindrome Queries", url = "https://cses.fi/problemset/task/2420" },
+]
+
+[[subject.unit.chapter]]
+key = "prefix-function"
+name = "Prefix Function / KMP"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 26 String algorithms", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Prefix function", url = "https://cp-algorithms.com/string/prefix-function.html" },
+  { kind = "problem", title = "CSES 1732 Finding Borders", url = "https://cses.fi/problemset/task/1732" },
+  { kind = "problem", title = "CSES 1733 Finding Periods", url = "https://cses.fi/problemset/task/1733" },
+]
+
+[[subject.unit.chapter]]
+key = "z-function"
+name = "Z-Function"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Z-function", url = "https://cp-algorithms.com/string/z-function.html" },
+  { kind = "problem", title = "CSES 2107 String Functions", url = "https://cses.fi/problemset/task/2107" },
+]
+
+[[subject.unit.chapter]]
+key = "trie"
+name = "Trie"
+priority = "B"
+topics = [
+  { name = "Binary trie for XOR", resource = [{ kind = "problem", title = "CSES 1655 Maximum Xor Subarray", url = "https://cses.fi/problemset/task/1655" }] },
+]
+resource = [
+  { kind = "notes", title = "USACO: String Searching (tries)", url = "https://usaco.guide/adv/string-search" },
+  { kind = "problem", title = "CSES 1731 Word Combinations", url = "https://cses.fi/problemset/task/1731" },
+]
+
+# ======================================================================== Advanced
+
+[[subject]]
+key = "adv"
+name = "Advanced"
+
+[[subject.unit]]
+name = "Data Structures II"
+
+[[subject.unit.chapter]]
+key = "lazy-propagation"
+name = "Lazy Propagation"
+priority = "A"
+resource = [
+  { kind = "book", title = "CPH ch. 28 Segment trees revisited", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Range Update Range Query", url = "https://usaco.guide/plat/RURQ" },
+  { kind = "notes", title = "Codeforces EDU: Segment Tree, part 2", url = "https://codeforces.com/edu/course/2/lesson/5" },
+  { kind = "problem", title = "CSES 1735 Range Updates and Sums", url = "https://cses.fi/problemset/task/1735" },
+  { kind = "problem", title = "CSES 1736 Polynomial Queries", url = "https://cses.fi/problemset/task/1736" },
+  { kind = "problem", title = "ACL K Range Affine Range Sum", url = "https://atcoder.jp/contests/practice2/tasks/practice2_k" },
+]
+
+[[subject.unit.chapter]]
+key = "segment-tree-on-euler-tour"
+name = "Segment Tree on Euler Tour"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Euler Tour Technique", url = "https://usaco.guide/gold/tree-euler" },
+  { kind = "problem", title = "CSES 1139 Distinct Colors", url = "https://cses.fi/problemset/task/1139" },
+  { kind = "problem", title = "Codeforces 620E New Year Tree", url = "https://codeforces.com/problemset/problem/620/E" },
+]
+
+[[subject.unit.chapter]]
+key = "ordered-set"
+name = "Ordered Set / PBDS"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Ordered statistic tree (PBDS)", url = "https://usaco.guide/gold/PURS" },
+  { kind = "problem", title = "CSES 1749 List Removals", url = "https://cses.fi/problemset/task/1749" },
+  { kind = "problem", title = "CSES 1144 Salary Queries", url = "https://cses.fi/problemset/task/1144" },
+  { kind = "problem", title = "CSES 2163 Josephus Problem II", url = "https://cses.fi/problemset/task/2163" },
+]
+
+[[subject.unit.chapter]]
+key = "sqrt-decomposition"
+name = "Sqrt Decomposition"
+priority = "B"
+resource = [
+  { kind = "book", title = "CPH ch. 27 Square root algorithms", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Sqrt decomposition", url = "https://cp-algorithms.com/data_structures/sqrt_decomposition.html" },
+  { kind = "notes", title = "USACO: Square Root Decomposition", url = "https://usaco.guide/plat/sqrt" },
+  { kind = "problem", title = "Codeforces 13E Holes", url = "https://codeforces.com/problemset/problem/13/E" },
+]
+
+[[subject.unit.chapter]]
+key = "mo-algorithm"
+name = "Mo's Algorithm"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Mo's algorithm", url = "https://cp-algorithms.com/data_structures/sqrt_decomposition.html" },
+  { kind = "problem", title = "CSES 1734 Distinct Values Queries", url = "https://cses.fi/problemset/task/1734" },
+  { kind = "problem", title = "Codeforces 86D Powerful array", url = "https://codeforces.com/problemset/problem/86/D" },
+]
+
+[[subject.unit.chapter]]
+key = "persistent-segment-tree"
+name = "Persistent Segment Tree"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Segment Tree (persistence section)", url = "https://cp-algorithms.com/data_structures/segment_tree.html" },
+  { kind = "problem", title = "CSES 1737 Range Queries and Copies", url = "https://cses.fi/problemset/task/1737" },
+  { kind = "problem", title = "LC Range Kth Smallest", url = "https://judge.yosupo.jp/problem/range_kth_smallest" },
+]
+
+[[subject.unit.chapter]]
+key = "treap"
+name = "Treap / Implicit Treap"
+priority = "B"
+topics = ["Split and merge", "Implicit keys for sequences", "Lazy reversal"]
+resource = [
+  { kind = "notes", title = "CPA: Treap", url = "https://cp-algorithms.com/data_structures/treap.html" },
+  { kind = "notes", title = "USACO: Treaps", url = "https://usaco.guide/adv/treaps" },
+  { kind = "problem", title = "CSES 2072 Cut and Paste", url = "https://cses.fi/problemset/task/2072" },
+  { kind = "problem", title = "CSES 2073 Substring Reversals", url = "https://cses.fi/problemset/task/2073" },
+  { kind = "problem", title = "CSES 2074 Reversals and Sums", url = "https://cses.fi/problemset/task/2074" },
+]
+
+[[subject.unit.chapter]]
+key = "small-to-large"
+name = "Small-to-Large Merging"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Small-To-Large Merging", url = "https://usaco.guide/plat/merging" },
+  { kind = "problem", title = "CSES 1139 Distinct Colors", url = "https://cses.fi/problemset/task/1139" },
+  { kind = "problem", title = "Codeforces 600E Lomsat gelral", url = "https://codeforces.com/problemset/problem/600/E" },
+]
+
+[[subject.unit.chapter]]
+key = "2d-range-queries"
+name = "2D Fenwick / 2D Range Queries"
+priority = "C"
+resource = [
+  { kind = "notes", title = "USACO: 2D Range Queries", url = "https://usaco.guide/plat/2DRQ" },
+  { kind = "problem", title = "CSES 1739 Forest Queries II", url = "https://cses.fi/problemset/task/1739" },
+]
+
+[[subject.unit.chapter]]
+key = "merge-sort-tree"
+name = "Merge Sort Tree"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Segment Tree (sorted lists in nodes)", url = "https://cp-algorithms.com/data_structures/segment_tree.html" },
+  { kind = "problem", title = "Codeforces 1093E Intersection of Permutations", url = "https://codeforces.com/problemset/problem/1093/E" },
+  { kind = "problem", title = "CSES 3163 Range Interval Queries", url = "https://cses.fi/problemset/task/3163" },
+]
+
+[[subject.unit]]
+name = "Graphs II"
+
+[[subject.unit.chapter]]
+key = "scc"
+name = "Strongly Connected Components"
+priority = "A"
+topics = [
+  "Tarjan",
+  "Kosaraju",
+  { name = "Condensation DAG", resource = [{ kind = "problem", title = "CSES 1686 Coin Collector", url = "https://cses.fi/problemset/task/1686" }] },
+]
+resource = [
+  { kind = "book", title = "CPH ch. 17 Strong connectivity", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Strongly connected components", url = "https://cp-algorithms.com/graph/strongly-connected-components.html" },
+  { kind = "problem", title = "CSES 1683 Planets and Kingdoms", url = "https://cses.fi/problemset/task/1683" },
+  { kind = "problem", title = "ACL G SCC", url = "https://atcoder.jp/contests/practice2/tasks/practice2_g" },
+]
+
+[[subject.unit.chapter]]
+key = "2-sat"
+name = "2-SAT"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: 2-SAT", url = "https://cp-algorithms.com/graph/2SAT.html" },
+  { kind = "problem", title = "CSES 1684 Giant Pizza", url = "https://cses.fi/problemset/task/1684" },
+  { kind = "problem", title = "ACL H Two SAT", url = "https://atcoder.jp/contests/practice2/tasks/practice2_h" },
+]
+
+[[subject.unit.chapter]]
+key = "bridges-and-articulation-points"
+name = "Bridges & Articulation Points"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Finding bridges", url = "https://cp-algorithms.com/graph/bridge-searching.html" },
+  { kind = "notes", title = "CPA: Finding articulation points", url = "https://cp-algorithms.com/graph/cutpoints.html" },
+  { kind = "problem", title = "CSES 2076 Necessary Roads", url = "https://cses.fi/problemset/task/2076" },
+  { kind = "problem", title = "CSES 2077 Necessary Cities", url = "https://cses.fi/problemset/task/2077" },
+]
+
+[[subject.unit.chapter]]
+key = "biconnected-components"
+name = "Biconnected Components & Block-Cut Tree"
+priority = "C"
+resource = [
+  { kind = "notes", title = "USACO: Biconnected Components", url = "https://usaco.guide/adv/BCC-2CC" },
+  { kind = "problem", title = "LC Biconnected Components", url = "https://judge.yosupo.jp/problem/biconnected_components" },
+  { kind = "problem", title = "CSES 1705 Forbidden Cities", url = "https://cses.fi/problemset/task/1705" },
+]
+
+[[subject.unit.chapter]]
+key = "eulerian-paths"
+name = "Eulerian Paths & Circuits"
+priority = "B"
+topics = [
+  "Hierholzer's algorithm",
+  { name = "De Bruijn sequences", resource = [{ kind = "problem", title = "CSES 1692 De Bruijn Sequence", url = "https://cses.fi/problemset/task/1692" }] },
+]
+resource = [
+  { kind = "book", title = "CPH ch. 19 Paths and circuits", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Eulerian path", url = "https://cp-algorithms.com/graph/euler_path.html" },
+  { kind = "problem", title = "CSES 1691 Mail Delivery", url = "https://cses.fi/problemset/task/1691" },
+  { kind = "problem", title = "CSES 1693 Teleporters Path", url = "https://cses.fi/problemset/task/1693" },
+]
+
+[[subject.unit.chapter]]
+key = "functional-graphs"
+name = "Functional Graphs"
+priority = "B"
+topics = ["Cycle detection (Floyd)", "Binary lifting on successors"]
+resource = [
+  { kind = "book", title = "CPH ch. 16 Directed graphs", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Functional Graphs", url = "https://usaco.guide/silver/func-graphs" },
+  { kind = "problem", title = "CSES 1750 Planets Queries I", url = "https://cses.fi/problemset/task/1750" },
+  { kind = "problem", title = "CSES 1160 Planets Queries II", url = "https://cses.fi/problemset/task/1160" },
+  { kind = "problem", title = "CSES 1751 Planets Cycles", url = "https://cses.fi/problemset/task/1751" },
+]
+
+[[subject.unit.chapter]]
+key = "shortest-path-variants"
+name = "Shortest Path Variants"
+priority = "B"
+topics = [
+  { name = "Negative cycles", resource = [{ kind = "problem", title = "CSES 1197 Cycle Finding", url = "https://cses.fi/problemset/task/1197" }] },
+  { name = "k shortest routes", resource = [{ kind = "problem", title = "CSES 1196 Flight Routes", url = "https://cses.fi/problemset/task/1196" }] },
+  "Dijkstra on a state graph",
+]
+resource = [
+  { kind = "notes", title = "CPA: Bellman–Ford", url = "https://cp-algorithms.com/graph/bellman_ford.html" },
+  { kind = "problem", title = "CSES 1202 Investigation", url = "https://cses.fi/problemset/task/1202" },
+]
+
+[[subject.unit]]
+name = "Trees II"
+
+[[subject.unit.chapter]]
+key = "rerooting"
+name = "Rerooting DP"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: DP on Trees, Solving for All Roots", url = "https://usaco.guide/gold/all-roots" },
+  { kind = "problem", title = "CSES 1133 Tree Distances II", url = "https://cses.fi/problemset/task/1133" },
+  { kind = "problem", title = "AtCoder DP V Subtree", url = "https://atcoder.jp/contests/dp/tasks/dp_v" },
+]
+
+[[subject.unit.chapter]]
+key = "hld"
+name = "Heavy-Light Decomposition"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Heavy-light decomposition", url = "https://cp-algorithms.com/graph/hld.html" },
+  { kind = "notes", title = "USACO: Heavy-Light Decomposition", url = "https://usaco.guide/plat/hld" },
+  { kind = "problem", title = "CSES 2134 Path Queries II", url = "https://cses.fi/problemset/task/2134" },
+  { kind = "problem", title = "LC Vertex Add Path Sum", url = "https://judge.yosupo.jp/problem/vertex_add_path_sum" },
+]
+
+[[subject.unit.chapter]]
+key = "centroid-decomposition"
+name = "Centroid Decomposition"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Centroid Decomposition", url = "https://usaco.guide/plat/centroid" },
+  { kind = "problem", title = "CSES 2079 Finding a Centroid", url = "https://cses.fi/problemset/task/2079" },
+  { kind = "problem", title = "CSES 2080 Fixed-Length Paths I", url = "https://cses.fi/problemset/task/2080" },
+  { kind = "problem", title = "CSES 2081 Fixed-Length Paths II", url = "https://cses.fi/problemset/task/2081" },
+  { kind = "problem", title = "Codeforces 342E Xenia and Tree", url = "https://codeforces.com/problemset/problem/342/E" },
+]
+
+[[subject.unit.chapter]]
+key = "virtual-tree"
+name = "Virtual / Auxiliary Tree"
+priority = "C"
+resource = [
+  { kind = "notes", title = "USACO: Virtual Tree", url = "https://usaco.guide/plat/VT" },
+  { kind = "problem", title = "Codeforces 613D Kingdom and its Cities", url = "https://codeforces.com/problemset/problem/613/D" },
+]
+
+[[subject.unit.chapter]]
+key = "dsu-on-tree"
+name = "DSU on Tree (Sack)"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Small-To-Large Merging", url = "https://usaco.guide/plat/merging" },
+  { kind = "problem", title = "Codeforces 570D Tree Requests", url = "https://codeforces.com/problemset/problem/570/D" },
+  { kind = "problem", title = "Codeforces 208E Blood Cousins", url = "https://codeforces.com/problemset/problem/208/E" },
+]
+
+[[subject.unit]]
+name = "Dynamic Programming II"
+
+[[subject.unit.chapter]]
+key = "digit-dp"
+name = "Digit DP"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Digit DP", url = "https://usaco.guide/gold/digit-dp" },
+  { kind = "problem", title = "AtCoder DP S Digit Sum", url = "https://atcoder.jp/contests/dp/tasks/dp_s" },
+  { kind = "problem", title = "CSES 2220 Counting Numbers", url = "https://cses.fi/problemset/task/2220" },
+]
+
+[[subject.unit.chapter]]
+key = "broken-profile-dp"
+name = "Broken-Profile DP"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Profile dynamics", url = "https://cp-algorithms.com/dynamic_programming/profile-dynamics.html" },
+  { kind = "problem", title = "CSES 2181 Counting Tilings", url = "https://cses.fi/problemset/task/2181" },
+]
+
+[[subject.unit.chapter]]
+key = "sos-dp"
+name = "Bitmask DP Advanced (SOS)"
+priority = "B"
+topics = [
+  { name = "Iterating over submasks", resource = [{ kind = "notes", title = "CPA: Enumerating submasks", url = "https://cp-algorithms.com/algebra/all-submasks.html" }] },
+  "Sum over subsets",
+]
+resource = [
+  { kind = "notes", title = "USACO: Sum over Subsets DP", url = "https://usaco.guide/plat/dp-sos" },
+  { kind = "problem", title = "CSES 1654 SOS Bit Problem", url = "https://cses.fi/problemset/task/1654" },
+  { kind = "problem", title = "AtCoder DP U Grouping", url = "https://atcoder.jp/contests/dp/tasks/dp_u" },
+]
+
+[[subject.unit.chapter]]
+key = "probability-dp"
+name = "Expected Value & Probability DP"
+priority = "B"
+resource = [
+  { kind = "book", title = "CPH ch. 24 Probability", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "AtCoder DP I Coins", url = "https://atcoder.jp/contests/dp/tasks/dp_i" },
+  { kind = "problem", title = "AtCoder DP J Sushi", url = "https://atcoder.jp/contests/dp/tasks/dp_j" },
+  { kind = "problem", title = "CSES 1725 Dice Probability", url = "https://cses.fi/problemset/task/1725" },
+]
+
+[[subject.unit.chapter]]
+key = "convex-hull-trick"
+name = "Convex Hull Trick"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Convex hull trick and Li Chao tree", url = "https://cp-algorithms.com/geometry/convex_hull_trick.html" },
+  { kind = "notes", title = "USACO: Convex Hull Trick", url = "https://usaco.guide/plat/convex-hull-trick" },
+  { kind = "problem", title = "AtCoder DP Z Frog 3", url = "https://atcoder.jp/contests/dp/tasks/dp_z" },
+  { kind = "problem", title = "CSES 2084 Monster Game I", url = "https://cses.fi/problemset/task/2084" },
+  { kind = "problem", title = "CSES 2085 Monster Game II", url = "https://cses.fi/problemset/task/2085" },
+]
+
+[[subject.unit.chapter]]
+key = "divide-and-conquer-dp"
+name = "Divide & Conquer Optimisation"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Divide and conquer DP", url = "https://cp-algorithms.com/dynamic_programming/divide-and-conquer-dp.html" },
+  { kind = "problem", title = "CSES 2086 Subarray Squares", url = "https://cses.fi/problemset/task/2086" },
+  { kind = "problem", title = "CSES 2087 Houses and Schools", url = "https://cses.fi/problemset/task/2087" },
+]
+
+[[subject.unit.chapter]]
+key = "knuth-optimisation"
+name = "Knuth Optimisation"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Knuth's optimization", url = "https://cp-algorithms.com/dynamic_programming/knuth-optimization.html" },
+  { kind = "problem", title = "CSES 2088 Knuth Division", url = "https://cses.fi/problemset/task/2088" },
+]
+
+[[subject.unit.chapter]]
+key = "dp-with-data-structures"
+name = "DP with Data Structures"
+priority = "B"
+topics = ["Fenwick or segment tree transitions", "Monotonic deque optimisation"]
+resource = [
+  { kind = "problem", title = "AtCoder DP Q Flowers", url = "https://atcoder.jp/contests/dp/tasks/dp_q" },
+  { kind = "problem", title = "AtCoder DP W Intervals", url = "https://atcoder.jp/contests/dp/tasks/dp_w" },
+  { kind = "problem", title = "CSES 1748 Increasing Subsequence II", url = "https://cses.fi/problemset/task/1748" },
+  { kind = "notes", title = "USACO: Point Update Range Sum", url = "https://usaco.guide/gold/PURS" },
+]
+
+[[subject.unit]]
+name = "Math II"
+
+[[subject.unit.chapter]]
+key = "combinatorics-ii"
+name = "Combinatorics II"
+priority = "A"
+topics = [
+  { name = "Stars and bars", resource = [{ kind = "notes", title = "CPA: Stars and bars", url = "https://cp-algorithms.com/combinatorics/stars_and_bars.html" }] },
+  { name = "Catalan numbers", resource = [{ kind = "problem", title = "CSES 2064 Bracket Sequences I", url = "https://cses.fi/problemset/task/2064" }] },
+  { name = "Derangements", resource = [{ kind = "problem", title = "CSES 1717 Christmas Party", url = "https://cses.fi/problemset/task/1717" }] },
+]
+resource = [
+  { kind = "notes", title = "CPA: Catalan numbers", url = "https://cp-algorithms.com/combinatorics/catalan-numbers.html" },
+  { kind = "problem", title = "CSES 2187 Bracket Sequences II", url = "https://cses.fi/problemset/task/2187" },
+  { kind = "problem", title = "CSES 1078 Grid Paths II", url = "https://cses.fi/problemset/task/1078" },
+]
+
+[[subject.unit.chapter]]
+key = "matrix-exponentiation"
+name = "Matrix Exponentiation"
+priority = "A"
+topics = ["Linear recurrences", "Counting walks of length k"]
+resource = [
+  { kind = "book", title = "CPH ch. 23 Matrices", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Matrix Exponentiation", url = "https://usaco.guide/plat/matrix-expo" },
+  { kind = "problem", title = "CSES 1722 Fibonacci Numbers", url = "https://cses.fi/problemset/task/1722" },
+  { kind = "problem", title = "CSES 1096 Throwing Dice", url = "https://cses.fi/problemset/task/1096" },
+  { kind = "problem", title = "CSES 1723 Graph Paths I", url = "https://cses.fi/problemset/task/1723" },
+  { kind = "problem", title = "AtCoder DP R Walk", url = "https://atcoder.jp/contests/dp/tasks/dp_r" },
+]
+
+[[subject.unit.chapter]]
+key = "probability-and-expectation"
+name = "Probability & Expectation"
+priority = "B"
+topics = ["Linearity of expectation", "Conditional probability"]
+resource = [
+  { kind = "book", title = "CPH ch. 24 Probability", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "CSES 1726 Moving Robots", url = "https://cses.fi/problemset/task/1726" },
+  { kind = "problem", title = "CSES 1727 Candy Lottery", url = "https://cses.fi/problemset/task/1727" },
+  { kind = "problem", title = "CSES 1728 Inversion Probability", url = "https://cses.fi/problemset/task/1728" },
+]
+
+[[subject.unit.chapter]]
+key = "game-theory"
+name = "Game Theory"
+priority = "A"
+topics = [
+  { name = "Winning and losing states", resource = [{ kind = "problem", title = "AtCoder DP K Stones", url = "https://atcoder.jp/contests/dp/tasks/dp_k" }] },
+  { name = "Nim", resource = [{ kind = "problem", title = "CSES 1730 Nim Game I", url = "https://cses.fi/problemset/task/1730" }] },
+  { name = "Sprague–Grundy", resource = [{ kind = "problem", title = "CSES 2207 Grundy's Game", url = "https://cses.fi/problemset/task/2207" }] },
+]
+resource = [
+  { kind = "book", title = "CPH ch. 25 Game theory", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Sprague–Grundy theorem", url = "https://cp-algorithms.com/game_theory/sprague-grundy-nim.html" },
+  { kind = "problem", title = "CSES 1098 Nim Game II", url = "https://cses.fi/problemset/task/1098" },
+  { kind = "problem", title = "CSES 1099 Stair Game", url = "https://cses.fi/problemset/task/1099" },
+]
+
+[[subject.unit.chapter]]
+key = "gaussian-elimination"
+name = "Gaussian Elimination"
+priority = "B"
+topics = [
+  "Solving systems mod p",
+  { name = "XOR basis", resource = [{ kind = "problem", title = "CSES 3191 Maximum Xor Subset", url = "https://cses.fi/problemset/task/3191" }] },
+]
+resource = [
+  { kind = "notes", title = "CPA: Gauss method for linear systems", url = "https://cp-algorithms.com/linear_algebra/linear-system-gauss.html" },
+  { kind = "notes", title = "USACO: XOR Basis", url = "https://usaco.guide/adv/xor-basis" },
+  { kind = "problem", title = "CSES 3154 System of Linear Equations", url = "https://cses.fi/problemset/task/3154" },
+  { kind = "problem", title = "CSES 3211 Number of Subset Xors", url = "https://cses.fi/problemset/task/3211" },
+]
+
+[[subject.unit.chapter]]
+key = "burnside"
+name = "Burnside's Lemma"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Burnside's lemma", url = "https://cp-algorithms.com/combinatorics/burnside.html" },
+  { kind = "problem", title = "CSES 2209 Counting Necklaces", url = "https://cses.fi/problemset/task/2209" },
+  { kind = "problem", title = "CSES 2210 Counting Grids", url = "https://cses.fi/problemset/task/2210" },
+]
+
+[[subject.unit]]
+name = "Strings II"
+
+[[subject.unit.chapter]]
+key = "suffix-array"
+name = "Suffix Array & LCP"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Suffix array", url = "https://cp-algorithms.com/string/suffix-array.html" },
+  { kind = "notes", title = "Codeforces EDU: Suffix Array", url = "https://codeforces.com/edu/course/2/lesson/2" },
+  { kind = "problem", title = "CSES 2105 Distinct Substrings", url = "https://cses.fi/problemset/task/2105" },
+  { kind = "problem", title = "CSES 2106 Repeating Substring", url = "https://cses.fi/problemset/task/2106" },
+  { kind = "problem", title = "CSES 2108 Substring Order I", url = "https://cses.fi/problemset/task/2108" },
+  { kind = "problem", title = "ACL I Number of Substrings", url = "https://atcoder.jp/contests/practice2/tasks/practice2_i" },
+]
+
+[[subject.unit.chapter]]
+key = "aho-corasick"
+name = "Aho–Corasick"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Aho–Corasick", url = "https://cp-algorithms.com/string/aho_corasick.html" },
+  { kind = "problem", title = "CSES 2102 Finding Patterns", url = "https://cses.fi/problemset/task/2102" },
+  { kind = "problem", title = "CSES 2103 Counting Patterns", url = "https://cses.fi/problemset/task/2103" },
+  { kind = "problem", title = "CSES 2104 Pattern Positions", url = "https://cses.fi/problemset/task/2104" },
+]
+
+[[subject.unit.chapter]]
+key = "manacher"
+name = "Manacher"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Manacher's algorithm", url = "https://cp-algorithms.com/string/manacher.html" },
+  { kind = "problem", title = "CSES 1111 Longest Palindrome", url = "https://cses.fi/problemset/task/1111" },
+  { kind = "problem", title = "CSES 3138 All Palindromes", url = "https://cses.fi/problemset/task/3138" },
+]
+
+[[subject.unit.chapter]]
+key = "minimal-rotation"
+name = "Minimal Rotation / Lyndon"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Lyndon factorization", url = "https://cp-algorithms.com/string/lyndon_factorization.html" },
+  { kind = "problem", title = "CSES 1110 Minimal Rotation", url = "https://cses.fi/problemset/task/1110" },
+]
+
+[[subject.unit]]
+name = "Geometry I"
+
+[[subject.unit.chapter]]
+key = "vectors-and-cross-product"
+name = "Vectors, Dot & Cross Product"
+priority = "A"
+topics = ["Orientation tests", "Precision and epsilons", "Integer-only geometry"]
+resource = [
+  { kind = "book", title = "CPH ch. 29 Geometry", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Basic geometry", url = "https://cp-algorithms.com/geometry/basic-geometry.html" },
+  { kind = "notes", title = "USACO: Geometry Primitives", url = "https://usaco.guide/plat/geo-pri" },
+  { kind = "problem", title = "CSES 2189 Point Location Test", url = "https://cses.fi/problemset/task/2189" },
+]
+
+[[subject.unit.chapter]]
+key = "segment-intersection"
+name = "Segment Intersection"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Check if two segments intersect", url = "https://cp-algorithms.com/geometry/check-segments-intersection.html" },
+  { kind = "problem", title = "CSES 2190 Line Segment Intersection", url = "https://cses.fi/problemset/task/2190" },
+]
+
+[[subject.unit.chapter]]
+key = "polygon-area"
+name = "Polygon Area & Pick's Theorem"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Area of simple polygon", url = "https://cp-algorithms.com/geometry/area-of-simple-polygon.html" },
+  { kind = "notes", title = "CPA: Pick's theorem", url = "https://cp-algorithms.com/geometry/picks-theorem.html" },
+  { kind = "problem", title = "CSES 2191 Polygon Area", url = "https://cses.fi/problemset/task/2191" },
+  { kind = "problem", title = "CSES 2193 Polygon Lattice Points", url = "https://cses.fi/problemset/task/2193" },
+]
+
+[[subject.unit.chapter]]
+key = "point-in-polygon"
+name = "Point in Polygon"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Point in convex polygon", url = "https://cp-algorithms.com/geometry/point-in-convex-polygon.html" },
+  { kind = "problem", title = "CSES 2192 Point in Polygon", url = "https://cses.fi/problemset/task/2192" },
+]
+
+[[subject.unit.chapter]]
+key = "convex-hull"
+name = "Convex Hull"
+priority = "A"
+topics = ["Monotone chain", "Graham scan"]
+resource = [
+  { kind = "notes", title = "CPA: Convex hull", url = "https://cp-algorithms.com/geometry/convex-hull.html" },
+  { kind = "notes", title = "USACO: Convex Hull", url = "https://usaco.guide/plat/convex-hull" },
+  { kind = "problem", title = "CSES 2195 Convex Hull", url = "https://cses.fi/problemset/task/2195" },
+]
+
+[[subject.unit.chapter]]
+key = "closest-pair"
+name = "Closest Pair of Points"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Finding the nearest pair of points", url = "https://cp-algorithms.com/geometry/nearest_points.html" },
+  { kind = "problem", title = "CSES 2194 Minimum Euclidean Distance", url = "https://cses.fi/problemset/task/2194" },
+]
+
+[[subject.unit]]
+name = "Problem-Solving Patterns"
+
+[[subject.unit.chapter]]
+key = "constructive"
+name = "Constructive Problems"
+priority = "A"
+resource = [
+  { kind = "link", title = "Codeforces problemset: constructive algorithms", url = "https://codeforces.com/problemset?tags=constructive+algorithms" },
+  { kind = "problem", title = "CSES 2214 Inverse Inversions", url = "https://cses.fi/problemset/task/2214" },
+  { kind = "problem", title = "CSES 2215 Monotone Subsequences", url = "https://cses.fi/problemset/task/2215" },
+  { kind = "problem", title = "CSES 2423 Filling Trominos", url = "https://cses.fi/problemset/task/2423" },
+]
+
+[[subject.unit.chapter]]
+key = "interactive"
+name = "Interactive Problems"
+priority = "B"
+resource = [
+  { kind = "link", title = "Codeforces: Interactive Problems, Guide for Participants", url = "https://codeforces.com/blog/entry/45307" },
+  { kind = "notes", title = "USACO: Interactive & Communication Problems", url = "https://usaco.guide/adv/interactive" },
+  { kind = "problem", title = "CSES 3112 Hidden Integer", url = "https://cses.fi/problemset/task/3112" },
+  { kind = "problem", title = "CSES 3139 Hidden Permutation", url = "https://cses.fi/problemset/task/3139" },
+]
+
+[[subject.unit.chapter]]
+key = "meet-in-the-middle"
+name = "Meet in the Middle"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Meet In The Middle", url = "https://usaco.guide/gold/meet-in-the-middle" },
+  { kind = "problem", title = "CSES 1628 Meet in the Middle", url = "https://cses.fi/problemset/task/1628" },
+  { kind = "problem", title = "CSES 1642 Sum of Four Values", url = "https://cses.fi/problemset/task/1642" },
+]
+
+[[subject.unit.chapter]]
+key = "randomised-techniques"
+name = "Randomised Techniques"
+priority = "B"
+topics = ["Random shuffles against worst cases", "Hashing sets and multisets", "Birthday paradox"]
+resource = [
+  { kind = "link", title = "Codeforces: Don't use rand() (mt19937)", url = "https://codeforces.com/blog/entry/61587" },
+  { kind = "notes", title = "USACO: Randomized Algorithms", url = "https://usaco.guide/adv/random" },
+  { kind = "problem", title = "Codeforces 1746F Kazaee", url = "https://codeforces.com/problemset/problem/1746/F" },
+  { kind = "problem", title = "Codeforces 364D Ghd", url = "https://codeforces.com/problemset/problem/364/D" },
+]
+
+[[subject.unit.chapter]]
+key = "offline-queries"
+name = "Offline Queries"
+priority = "B"
+topics = ["Sorting queries", "Reversing time (deletions as insertions)"]
+resource = [
+  { kind = "notes", title = "USACO: Offline Deletion", url = "https://usaco.guide/adv/offline-del" },
+  { kind = "problem", title = "CSES 1677 Network Breakdown", url = "https://cses.fi/problemset/task/1677" },
+  { kind = "problem", title = "CSES 2101 New Roads Queries", url = "https://cses.fi/problemset/task/2101" },
+]
+
+# ======================================================================== ICPC
+
+[[subject]]
+key = "icpc"
+name = "ICPC"
+
+[[subject.unit]]
+name = "Flows & Matching"
+
+[[subject.unit.chapter]]
+key = "max-flow"
+name = "Max Flow (Dinic)"
+priority = "A"
+topics = ["Edmonds–Karp", "Dinic", "Modelling with flow networks"]
+resource = [
+  { kind = "book", title = "CPH ch. 20 Flows and cuts", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "CPA: Dinic's algorithm", url = "https://cp-algorithms.com/graph/dinic.html" },
+  { kind = "notes", title = "USACO: Maximum Flow", url = "https://usaco.guide/adv/max-flow" },
+  { kind = "problem", title = "CSES 1694 Download Speed", url = "https://cses.fi/problemset/task/1694" },
+  { kind = "problem", title = "ACL D Maxflow", url = "https://atcoder.jp/contests/practice2/tasks/practice2_d" },
+  { kind = "problem", title = "CSES 1711 Distinct Routes", url = "https://cses.fi/problemset/task/1711" },
+]
+
+[[subject.unit.chapter]]
+key = "min-cut"
+name = "Min Cut & Applications"
+priority = "A"
+topics = ["Max-flow min-cut theorem", "Project selection", "Vertex cover via König"]
+resource = [
+  { kind = "book", title = "CPH ch. 20 Flows and cuts", url = "https://cses.fi/book/book.pdf" },
+  { kind = "notes", title = "USACO: Minimum Cut", url = "https://usaco.guide/adv/min-cut" },
+  { kind = "problem", title = "CSES 1695 Police Chase", url = "https://cses.fi/problemset/task/1695" },
+]
+
+[[subject.unit.chapter]]
+key = "min-cost-flow"
+name = "Min-Cost Max-Flow"
+priority = "A"
+resource = [
+  { kind = "notes", title = "CPA: Minimum-cost flow", url = "https://cp-algorithms.com/graph/min_cost_flow.html" },
+  { kind = "problem", title = "ACL E MinCostFlow", url = "https://atcoder.jp/contests/practice2/tasks/practice2_e" },
+  { kind = "problem", title = "CSES 2121 Parcel Delivery", url = "https://cses.fi/problemset/task/2121" },
+  { kind = "problem", title = "CSES 2130 Distinct Routes II", url = "https://cses.fi/problemset/task/2130" },
+]
+
+[[subject.unit.chapter]]
+key = "bipartite-matching"
+name = "Bipartite Matching (Hopcroft–Karp)"
+priority = "A"
+topics = ["Kuhn's algorithm", "Hopcroft–Karp", "Matching via max flow"]
+resource = [
+  { kind = "notes", title = "CPA: Kuhn's algorithm", url = "https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html" },
+  { kind = "problem", title = "CSES 1696 School Dance", url = "https://cses.fi/problemset/task/1696" },
+  { kind = "problem", title = "LC Matching on Bipartite Graph", url = "https://judge.yosupo.jp/problem/bipartitematching" },
+]
+
+[[subject.unit.chapter]]
+key = "hungarian"
+name = "Assignment Problem (Hungarian)"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Hungarian algorithm", url = "https://cp-algorithms.com/graph/hungarian-algorithm.html" },
+  { kind = "problem", title = "CSES 2129 Task Assignment", url = "https://cses.fi/problemset/task/2129" },
+  { kind = "problem", title = "LC Assignment Problem", url = "https://judge.yosupo.jp/problem/assignment" },
+]
+
+[[subject.unit.chapter]]
+key = "flows-with-demands"
+name = "Flows with Lower Bounds"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Flows with demands", url = "https://cp-algorithms.com/graph/flow_with_demands.html" },
+  { kind = "notes", title = "USACO: Flows with Lower Bounds", url = "https://usaco.guide/adv/flow-lb" },
+  { kind = "problem", title = "LC Minimum Cost b-flow", url = "https://judge.yosupo.jp/problem/min_cost_b_flow" },
+]
+
+[[subject.unit.chapter]]
+key = "hall-and-dilworth"
+name = "Hall's Theorem & Dilworth"
+priority = "B"
+topics = ["Hall's marriage theorem", "König's theorem", "Dilworth and minimum path cover"]
+resource = [
+  { kind = "book", title = "CPH ch. 20 Flows and cuts", url = "https://cses.fi/book/book.pdf" },
+  { kind = "problem", title = "CSES 1709 Coin Grid", url = "https://cses.fi/problemset/task/1709" },
+  { kind = "problem", title = "Codeforces 981F Round Marriage", url = "https://codeforces.com/problemset/problem/981/F" },
+]
+
+[[subject.unit]]
+name = "Advanced Data Structures"
+
+[[subject.unit.chapter]]
+key = "segment-tree-beats"
+name = "Segment Tree Beats"
+priority = "C"
+resource = [
+  { kind = "link", title = "Codeforces: A simple introduction to Segment tree beats", url = "https://codeforces.com/blog/entry/57319" },
+  { kind = "notes", title = "USACO: Segment Tree Beats", url = "https://usaco.guide/adv/segtree-beats" },
+  { kind = "problem", title = "LC Range Chmin Chmax Add Range Sum", url = "https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum" },
+]
+
+[[subject.unit.chapter]]
+key = "li-chao-tree"
+name = "Li Chao Tree"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Convex hull trick and Li Chao tree", url = "https://cp-algorithms.com/geometry/convex_hull_trick.html" },
+  { kind = "problem", title = "LC Line Add Get Min", url = "https://judge.yosupo.jp/problem/line_add_get_min" },
+  { kind = "problem", title = "LC Segment Add Get Min", url = "https://judge.yosupo.jp/problem/segment_add_get_min" },
+]
+
+[[subject.unit.chapter]]
+key = "link-cut-tree"
+name = "Link-Cut Tree"
+priority = "C"
+resource = [
+  { kind = "notes", title = "USACO: Link Cut Tree", url = "https://usaco.guide/adv/link-cut-tree" },
+  { kind = "problem", title = "LC Dynamic Tree Vertex Add Path Sum", url = "https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum" },
+]
+
+[[subject.unit.chapter]]
+key = "wavelet-tree"
+name = "Wavelet Tree"
+priority = "D"
+resource = [
+  { kind = "link", title = "Codeforces: Introduction to Wavelet Trees", url = "https://codeforces.com/blog/entry/52854" },
+  { kind = "notes", title = "USACO: Wavelet Tree", url = "https://usaco.guide/adv/wavelet" },
+  { kind = "problem", title = "LC Range Kth Smallest", url = "https://judge.yosupo.jp/problem/range_kth_smallest" },
+]
+
+[[subject.unit.chapter]]
+key = "offline-dynamic-connectivity"
+name = "DSU with Rollback & Offline Dynamic Connectivity"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Deleting from a data structure in O(T(n) log n)", url = "https://cp-algorithms.com/data_structures/deleting_in_log_n.html" },
+  { kind = "problem", title = "CSES 2133 Dynamic Connectivity", url = "https://cses.fi/problemset/task/2133" },
+  { kind = "notes", title = "USACO: Offline Deletion", url = "https://usaco.guide/adv/offline-del" },
+  { kind = "problem", title = "LC Dynamic Graph Vertex Add Component Sum", url = "https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum" },
+]
+
+[[subject.unit.chapter]]
+key = "cdq-divide-and-conquer"
+name = "CDQ Divide & Conquer"
+priority = "C"
+resource = [
+  { kind = "notes", title = "USACO: Divide & Conquer – SRQ (primer)", url = "https://usaco.guide/plat/DC-SRQ" },
+  { kind = "problem", title = "LC Point Add Rectangle Sum", url = "https://judge.yosupo.jp/problem/point_add_rectangle_sum" },
+]
+
+[[subject.unit.chapter]]
+key = "parallel-binary-search"
+name = "Parallel Binary Search"
+priority = "B"
+resource = [
+  { kind = "link", title = "Codeforces: Parallel Binary Search [tutorial]", url = "https://codeforces.com/blog/entry/45578" },
+  { kind = "problem", title = "CSES 2101 New Roads Queries", url = "https://cses.fi/problemset/task/2101" },
+  { kind = "problem", title = "SPOJ METEORS", url = "https://www.spoj.com/problems/METEORS/" },
+]
+
+[[subject.unit]]
+name = "Advanced Math"
+
+[[subject.unit.chapter]]
+key = "fft"
+name = "FFT & NTT"
+priority = "A"
+topics = ["Complex FFT", "NTT mod 998244353", "Big-number multiplication"]
+resource = [
+  { kind = "notes", title = "CPA: Fast Fourier transform", url = "https://cp-algorithms.com/algebra/fft.html" },
+  { kind = "problem", title = "ACL F Convolution", url = "https://atcoder.jp/contests/practice2/tasks/practice2_f" },
+  { kind = "problem", title = "CSES 2111 Apples and Bananas", url = "https://cses.fi/problemset/task/2111" },
+  { kind = "problem", title = "CSES 2112 One Bit Positions", url = "https://cses.fi/problemset/task/2112" },
+  { kind = "problem", title = "CSES 2113 Signal Processing", url = "https://cses.fi/problemset/task/2113" },
+]
+
+[[subject.unit.chapter]]
+key = "mobius-inversion"
+name = "Möbius Inversion"
+priority = "B"
+resource = [
+  { kind = "link", title = "Codeforces: Möbius inversion tutorial", url = "https://codeforces.com/blog/entry/53925" },
+  { kind = "problem", title = "CSES 2417 Counting Coprime Pairs", url = "https://cses.fi/problemset/task/2417" },
+  { kind = "problem", title = "Codeforces 803F Coprime Subsequences", url = "https://codeforces.com/problemset/problem/803/F" },
+]
+
+[[subject.unit.chapter]]
+key = "crt-and-extended-gcd"
+name = "Chinese Remainder Theorem & Extended GCD"
+priority = "A"
+topics = ["Extended Euclid", "Linear Diophantine equations", "CRT and Garner"]
+resource = [
+  { kind = "notes", title = "CPA: Extended Euclidean algorithm", url = "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html" },
+  { kind = "notes", title = "CPA: Chinese remainder theorem", url = "https://cp-algorithms.com/algebra/chinese-remainder-theorem.html" },
+  { kind = "problem", title = "Kattis generalchineseremainder", url = "https://open.kattis.com/problems/generalchineseremainder" },
+  { kind = "problem", title = "ACL C Floor Sum", url = "https://atcoder.jp/contests/practice2/tasks/practice2_c" },
+]
+
+[[subject.unit.chapter]]
+key = "miller-rabin-pollard-rho"
+name = "Miller–Rabin & Pollard Rho"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Primality tests", url = "https://cp-algorithms.com/algebra/primality_tests.html" },
+  { kind = "notes", title = "CPA: Integer factorization", url = "https://cp-algorithms.com/algebra/factorization.html" },
+  { kind = "problem", title = "LC Factorize", url = "https://judge.yosupo.jp/problem/factorize" },
+]
+
+[[subject.unit.chapter]]
+key = "discrete-log"
+name = "Discrete Log (BSGS) & Primitive Roots"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Discrete logarithm", url = "https://cp-algorithms.com/algebra/discrete-log.html" },
+  { kind = "notes", title = "CPA: Primitive root", url = "https://cp-algorithms.com/algebra/primitive-root.html" },
+  { kind = "problem", title = "LC Discrete Logarithm", url = "https://judge.yosupo.jp/problem/discrete_logarithm_mod" },
+  { kind = "problem", title = "LC Primitive Root", url = "https://judge.yosupo.jp/problem/primitive_root" },
+]
+
+[[subject.unit.chapter]]
+key = "lucas"
+name = "Lucas' Theorem"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Binomial coefficients (Lucas)", url = "https://cp-algorithms.com/combinatorics/binomial-coefficients.html" },
+  { kind = "problem", title = "LC Binomial Coefficient (Prime Mod)", url = "https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod" },
+]
+
+[[subject.unit.chapter]]
+key = "berlekamp-massey"
+name = "Berlekamp–Massey"
+priority = "C"
+resource = [
+  { kind = "link", title = "Codeforces: Berlekamp–Massey tutorial", url = "https://codeforces.com/blog/entry/61306" },
+  { kind = "problem", title = "LC Find Linear Recurrence", url = "https://judge.yosupo.jp/problem/find_linear_recurrence" },
+]
+
+[[subject.unit.chapter]]
+key = "linear-algebra"
+name = "Linear Algebra for CP"
+priority = "C"
+topics = [
+  { name = "Determinants", resource = [{ kind = "problem", title = "LC Determinant of Matrix", url = "https://judge.yosupo.jp/problem/matrix_det" }] },
+  { name = "Matrix-tree theorem", resource = [{ kind = "notes", title = "CPA: Kirchhoff's theorem", url = "https://cp-algorithms.com/graph/kirchhoff-theorem.html" }] },
+]
+resource = [
+  { kind = "notes", title = "CPA: Determinant by Gauss", url = "https://cp-algorithms.com/linear_algebra/determinant-gauss.html" },
+  { kind = "problem", title = "LC Counting Spanning Trees (Undirected)", url = "https://judge.yosupo.jp/problem/counting_spanning_tree_undirected" },
+]
+
+[[subject.unit]]
+name = "Advanced Strings"
+
+[[subject.unit.chapter]]
+key = "suffix-automaton"
+name = "Suffix Automaton"
+priority = "B"
+resource = [
+  { kind = "notes", title = "CPA: Suffix automaton", url = "https://cp-algorithms.com/string/suffix-automaton.html" },
+  { kind = "problem", title = "CSES 2109 Substring Order II", url = "https://cses.fi/problemset/task/2109" },
+  { kind = "problem", title = "CSES 2110 Substring Distribution", url = "https://cses.fi/problemset/task/2110" },
+  { kind = "problem", title = "LC Number of Substrings", url = "https://judge.yosupo.jp/problem/number_of_substrings" },
+]
+
+[[subject.unit.chapter]]
+key = "palindromic-tree"
+name = "Palindromic Tree (Eertree)"
+priority = "C"
+resource = [
+  { kind = "link", title = "Codeforces: Palindromic tree tutorial", url = "https://codeforces.com/blog/entry/13959" },
+  { kind = "problem", title = "LC Enumerate Palindromes", url = "https://judge.yosupo.jp/problem/enumerate_palindromes" },
+  { kind = "problem", title = "Codeforces 17E Palisection", url = "https://codeforces.com/problemset/problem/17/E" },
+]
+
+[[subject.unit.chapter]]
+key = "suffix-tree"
+name = "Suffix Tree Applications"
+priority = "D"
+resource = [
+  { kind = "notes", title = "CPA: Suffix tree (Ukkonen)", url = "https://cp-algorithms.com/string/suffix-tree-ukkonen.html" },
+  { kind = "problem", title = "CSES 1112 Required Substring", url = "https://cses.fi/problemset/task/1112" },
+]
+
+[[subject.unit]]
+name = "Geometry II"
+
+[[subject.unit.chapter]]
+key = "rotating-calipers"
+name = "Rotating Calipers"
+priority = "B"
+resource = [
+  { kind = "book", title = "KACTL HullDiameter (rotating calipers)", url = "https://github.com/kth-competitive-programming/kactl" },
+  { kind = "problem", title = "Kattis roberthood", url = "https://open.kattis.com/problems/roberthood" },
+]
+
+[[subject.unit.chapter]]
+key = "half-plane-intersection"
+name = "Half-Plane Intersection"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Half-plane intersection", url = "https://cp-algorithms.com/geometry/halfplane-intersection.html" },
+  { kind = "problem", title = "Kattis bigbrother", url = "https://open.kattis.com/problems/bigbrother" },
+]
+
+[[subject.unit.chapter]]
+key = "circle-geometry"
+name = "Circle Geometry"
+priority = "B"
+topics = ["Circle–line and circle–circle intersection", "Tangents", "Minimum enclosing circle"]
+resource = [
+  { kind = "notes", title = "CPA: Circle–line intersection", url = "https://cp-algorithms.com/geometry/circle-line-intersection.html" },
+  { kind = "notes", title = "CPA: Circle–circle intersection", url = "https://cp-algorithms.com/geometry/circle-circle-intersection.html" },
+  { kind = "problem", title = "Codeforces 600D Area of Two Circles' Intersection", url = "https://codeforces.com/problemset/problem/600/D" },
+]
+
+[[subject.unit.chapter]]
+key = "sweep-line-geometry"
+name = "Sweep-Line Geometry"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Search for a pair of intersecting segments", url = "https://cp-algorithms.com/geometry/intersecting_segments.html" },
+  { kind = "problem", title = "CSES 1740 Intersection Points", url = "https://cses.fi/problemset/task/1740" },
+  { kind = "problem", title = "CSES 1741 Area of Rectangles", url = "https://cses.fi/problemset/task/1741" },
+]
+
+[[subject.unit.chapter]]
+key = "3d-geometry"
+name = "3D Geometry Basics"
+priority = "D"
+resource = [
+  { kind = "book", title = "KACTL geometry section", url = "https://github.com/kth-competitive-programming/kactl" },
+  { kind = "problem", title = "Codeforces Gym: ICPC World Finals contests", url = "https://codeforces.com/gyms" },
+]
+
+[[subject.unit]]
+name = "Contest Craft"
+
+[[subject.unit.chapter]]
+key = "team-strategy"
+name = "Team Strategy & Problem Triage"
+priority = "A"
+topics = ["Splitting the problem set", "One keyboard, three people", "When to switch problems"]
+resource = [
+  { kind = "notes", title = "USACO: Contest Strategy", url = "https://usaco.guide/general/contest-strategy" },
+  { kind = "link", title = "ICPC Global", url = "https://icpc.global/" },
+  { kind = "problem", title = "Codeforces Gym (team contests)", url = "https://codeforces.com/gyms" },
+]
+
+[[subject.unit.chapter]]
+key = "team-notebook"
+name = "Building a Team Notebook"
+priority = "A"
+resource = [
+  { kind = "book", title = "KACTL (KTH team notebook)", url = "https://github.com/kth-competitive-programming/kactl" },
+  { kind = "problem", title = "Library Checker (test your notebook)", url = "https://judge.yosupo.jp/" },
+]
+
+[[subject.unit.chapter]]
+key = "time-management"
+name = "Reading the Problem Set & Time Management"
+priority = "A"
+resource = [
+  { kind = "book", title = "Competitive Programming 4 (Halim)", url = "https://cpbook.net/" },
+  { kind = "problem", title = "Kattis problem archive", url = "https://open.kattis.com/problems" },
+]
+
+[[subject.unit.chapter]]
+key = "virtual-contests"
+name = "Virtual Contests & Upsolving"
+priority = "A"
+resource = [
+  { kind = "notes", title = "USACO: Practicing & Upsolving", url = "https://usaco.guide/general/practicing" },
+  { kind = "problem", title = "Codeforces contests (virtual participation)", url = "https://codeforces.com/contests" },
+  { kind = "problem", title = "AtCoder contests archive", url = "https://atcoder.jp/contests/archive" },
+]
+
+[[subject.unit.chapter]]
+key = "past-world-finals"
+name = "Past ICPC World Finals"
+priority = "B"
+resource = [
+  { kind = "link", title = "ICPC World Finals problem archive", url = "https://icpc.global/worldfinals/problems" },
+  { kind = "problem", title = "Kattis: ICPC World Finals problems", url = "https://open.kattis.com/problem-sources/ICPC%20World%20Finals" },
+]
+
+# ======================================================================== Beyond
+
+[[subject]]
+key = "beyond"
+name = "Beyond ICPC"
+
+[[subject.unit]]
+name = "Polynomials & Advanced Number Theory"
+
+[[subject.unit.chapter]]
+key = "polynomial-operations"
+name = "Polynomial Inverse, Log & Exp"
+priority = "C"
+resource = [
+  { kind = "notes", title = "CPA: Operations on polynomials and series", url = "https://cp-algorithms.com/algebra/polynomial.html" },
+  { kind = "problem", title = "LC Inv of Formal Power Series", url = "https://judge.yosupo.jp/problem/inv_of_formal_power_series" },
+  { kind = "problem", title = "LC Log of Formal Power Series", url = "https://judge.yosupo.jp/problem/log_of_formal_power_series" },
+  { kind = "problem", title = "LC Exp of Formal Power Series", url = "https://judge.yosupo.jp/problem/exp_of_formal_power_series" },
+]
+
+[[subject.unit.chapter]]
+key = "multipoint-evaluation"
+name = "Multipoint Evaluation & Interpolation"
+priority = "D"
+resource = [
+  { kind = "notes", title = "CPA: Operations on polynomials and series", url = "https://cp-algorithms.com/algebra/polynomial.html" },
+  { kind = "problem", title = "LC Multipoint Evaluation", url = "https://judge.yosupo.jp/problem/multipoint_evaluation" },
+  { kind = "problem", title = "LC Polynomial Interpolation", url = "https://judge.yosupo.jp/problem/polynomial_interpolation" },
+]
+
+[[subject.unit.chapter]]
+key = "multiplicative-prefix-sums"
+name = "Prefix Sums of Multiplicative Functions"
+priority = "C"
+topics = ["Dirichlet convolution", "Du's sieve", "Min_25 sieve"]
+resource = [
+  { kind = "link", title = "Codeforces: Dirichlet convolution and multiplicative prefix sums", url = "https://codeforces.com/blog/entry/54150" },
+  { kind = "problem", title = "LC Counting Primes", url = "https://judge.yosupo.jp/problem/counting_primes" },
+  { kind = "problem", title = "LC Sum of Totient Function", url = "https://judge.yosupo.jp/problem/sum_of_totient_function" },
+]
+
+[[subject.unit.chapter]]
+key = "lagrange-interpolation"
+name = "Lagrange Interpolation"
+priority = "C"
+resource = [
+  { kind = "problem", title = "Codeforces 622F The Sum of the k-th Powers", url = "https://codeforces.com/problemset/problem/622/F" },
+  { kind = "problem", title = "LC Shift of Sampling Points of Polynomial", url = "https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial" },
+]
+
+[[subject.unit]]
+name = "Advanced Optimisation"
+
+[[subject.unit.chapter]]
+key = "aliens-trick"
+name = "Aliens Trick / WQS Binary Search"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Lagrangian Relaxation", url = "https://usaco.guide/adv/lagrange" },
+  { kind = "problem", title = "Codeforces 739E Gosha is hunting", url = "https://codeforces.com/problemset/problem/739/E" },
+]
+
+[[subject.unit.chapter]]
+key = "slope-trick"
+name = "Slope Trick"
+priority = "B"
+resource = [
+  { kind = "notes", title = "USACO: Slope Trick", url = "https://usaco.guide/adv/slope-trick" },
+  { kind = "problem", title = "Codeforces 713C Sonya and Problem Wihtout a Legend", url = "https://codeforces.com/problemset/problem/713/C" },
+  { kind = "problem", title = "CSES 1077 Sliding Window Cost", url = "https://cses.fi/problemset/task/1077" },
+]
+
+[[subject.unit.chapter]]
+key = "kinetic-segment-tree"
+name = "Kinetic Segment Tree"
+priority = "D"
+resource = [
+  { kind = "link", title = "Codeforces: Kinetic Tournament tutorial", url = "https://codeforces.com/blog/entry/82094" },
+]
+
+[[subject.unit.chapter]]
+key = "linear-programming"
+name = "Linear Programming / Simplex"
+priority = "D"
+resource = [
+  { kind = "book", title = "KACTL Simplex", url = "https://github.com/kth-competitive-programming/kactl" },
+  { kind = "book", title = "Erickson, Algorithms: Linear Programming", url = "https://jeffe.cs.illinois.edu/teaching/algorithms/" },
+]
+
+[[subject.unit]]
+name = "Advanced Graph Theory"
+
+[[subject.unit.chapter]]
+key = "general-matching"
+name = "General Matching (Blossom)"
+priority = "C"
+resource = [
+  { kind = "book", title = "KACTL General Matching", url = "https://github.com/kth-competitive-programming/kactl" },
+  { kind = "problem", title = "LC Matching on General Graph", url = "https://judge.yosupo.jp/problem/general_matching" },
+]
+
+[[subject.unit.chapter]]
+key = "gomory-hu"
+name = "Gomory–Hu Tree"
+priority = "D"
+resource = [
+  { kind = "book", title = "KACTL Gomory–Hu", url = "https://github.com/kth-competitive-programming/kactl" },
+  { kind = "problem", title = "Codeforces 343E Pumping Stations", url = "https://codeforces.com/problemset/problem/343/E" },
+]
+
+[[subject.unit.chapter]]
+key = "dominator-tree"
+name = "Dominator Tree"
+priority = "C"
+resource = [
+  { kind = "link", title = "Codeforces: Dominator tree tutorial", url = "https://codeforces.com/blog/entry/22811" },
+  { kind = "problem", title = "LC Dominator Tree", url = "https://judge.yosupo.jp/problem/dominatortree" },
+  { kind = "problem", title = "CSES 1203 Visiting Cities", url = "https://cses.fi/problemset/task/1203" },
+]
+
+[[subject.unit.chapter]]
+key = "matroid-intersection"
+name = "Matroid Intersection"
+priority = "D"
+resource = [
+  { kind = "link", title = "Codeforces: Matroid intersection tutorial", url = "https://codeforces.com/blog/entry/69287" },
+  { kind = "notes", title = "USACO: Matroid Intersection", url = "https://usaco.guide/adv/matroid-isect" },
+]
+
+[[subject.unit.chapter]]
+key = "steiner-tree"
+name = "Steiner Tree DP"
+priority = "D"
+resource = [
+  { kind = "problem", title = "LC Minimum Steiner Tree", url = "https://judge.yosupo.jp/problem/minimum_steiner_tree" },
+]
+
+[[subject.unit.chapter]]
+key = "planar-graphs"
+name = "Planar Graphs & Duality"
+priority = "D"
+resource = [
+  { kind = "notes", title = "CPA: Finding faces of a planar graph", url = "https://cp-algorithms.com/geometry/planar.html" },
+]
+
+[[subject.unit]]
+name = "Theory & Research"
+
+[[subject.unit.chapter]]
+key = "amortised-analysis"
+name = "Amortised Analysis"
+priority = "B"
+resource = [
+  { kind = "book", title = "CPH ch. 8 Amortized analysis", url = "https://cses.fi/book/book.pdf" },
+  { kind = "video", title = "MIT 6.046J Design and Analysis of Algorithms", url = "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/" },
+]
+
+[[subject.unit.chapter]]
+key = "randomised-algorithms"
+name = "Randomised Algorithms"
+priority = "B"
+resource = [
+  { kind = "book", title = "Erickson, Algorithms: randomized algorithms notes", url = "https://jeffe.cs.illinois.edu/teaching/algorithms/" },
+  { kind = "video", title = "MIT 6.046J Design and Analysis of Algorithms", url = "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/" },
+]
+
+[[subject.unit.chapter]]
+key = "approximation-algorithms"
+name = "Approximation Algorithms"
+priority = "C"
+resource = [
+  { kind = "book", title = "Williamson & Shmoys, The Design of Approximation Algorithms", url = "https://www.designofapproxalgs.com/" },
+]
+
+[[subject.unit.chapter]]
+key = "np-hardness"
+name = "Lower Bounds, Reductions & NP-Hardness"
+priority = "C"
+resource = [
+  { kind = "book", title = "Erickson, Algorithms ch. 12 NP-Hardness", url = "https://jeffe.cs.illinois.edu/teaching/algorithms/" },
+  { kind = "video", title = "MIT 6.006 Introduction to Algorithms", url = "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/" },
+]
+
+[[subject.unit.chapter]]
+key = "reading-papers"
+name = "Reading Papers & Editorials"
+priority = "C"
+resource = [
+  { kind = "link", title = "Codeforces catalog of tutorials", url = "https://codeforces.com/catalog" },
+  { kind = "link", title = "Library Checker problem list", url = "https://judge.yosupo.jp/" },
+]

@@ -8,7 +8,9 @@ features are modelled on [chaosprep](https://chaosprep.in). Timing is done by
 [portside](https://github.com/jayanaxhf/portside).
 
 - **Syllabus**:
-  - Subject › Unit › Chapter › Topic, with built-in presets for JEE, NEET and CBSE 10/12.
+  - Subject › Unit › Chapter › Topic, with built-in presets for JEE, NEET, CBSE 10/12 and
+    DSA / competitive programming.
+  - Presets can ship resources. The DSA preset has tutorials and problems on every chapter.
   - Chapters have a priority (A–D) and three progress tracks: lectures, practice and revision.
   - Each chapter shows its time from portside.
 - **Timing with portside**: press `s` on a chapter to start a portside session linked to it, or
@@ -40,7 +42,7 @@ vestigator
 ## Getting started
 
 ```
-:presets                                 list the built-in syllabi
+:presets                                 pick a built-in syllabus and start an exam from it
 :exam new jee "JEE 2027" 2027-01-22      create an exam from a preset, with its date
 :exam new custom "Boards" 2027-03-01     or start from a blank syllabus
 ```
@@ -53,6 +55,7 @@ the rest of a command.
 
 | Screen | Keys |
 |---|---|
+| **`:presets`** | A popup of the built-in syllabi and a blank exam. `Enter` starts an exam from the highlighted one (type its name and date), `m` adds its subjects to the active exam, `Esc` close |
 | **Any screen: `E` exams** | A popup of every exam with its countdown and progress. `Enter` switch, `a` add, `e` rename, `d` set the date, `x x` delete, `Esc` close |
 | **1 Today** | `a` add a task, `+` one question, `t`/`h`/`r` jump to planner, habits, revision |
 | **2 Syllabus** | `j`/`k` move, `h`/`l`/`Enter` fold. `1`/`2`/`3` cycle lectures, practice and revision; `!`/`@`/`#` cycle them back. `Space` cycles a topic's status. `p` priority. `s`/`S` time and resume in portside. `r` revise. `t` task, `m` mistake. `a` add child, `A` add subject. `e` rename, `n` notes, `o` resource. `J`/`K` reorder. `x x` delete. `/` filter, `c` clear the filter, `z`/`Z` fold or unfold all |
@@ -75,7 +78,7 @@ In the syllabus, `1`–`3` are the progress tracks, so only `4`–`9` and `Tab` 
 | `:exam merge <preset>` · `:exam rm <slug>` · `:exam` | Add a preset's subjects, delete an exam, open the exam switcher |
 | `:subject <name>` · `:add <name>` | Add a subject, or a child of the selected node |
 | `:rename <name>` · `:note <text>` | Rename the selection (a syllabus node, or a task in the planner); set notes (`\n` for new lines) |
-| `:res <book\|video\|notes\|dpp\|link> <title> [url]` | Attach a resource to the selected node |
+| `:res <book\|video\|notes\|dpp\|link\|problem> <title> [url]` | Attach a resource to the selected node |
 | `:filter pri:a status:doing\|todo <words>` | Filter the syllabus |
 | `:task <title> [due:] [est:] [at:] [repeat:] [until:] [ch:]` | Add a task, e.g. `due:fri est:45m at:9-10:30 repeat:weekdays ch:phy/kinematics` |
 | `:sub <title>` | Add a subtask to the selected task |
@@ -149,10 +152,18 @@ name = "Mechanics"
 key = "kinematics"
 name = "Kinematics"
 priority = "A"                  # optional, A–D
-topics = ["Projectile motion"]  # optional
+topics = [                      # optional
+  "Projectile motion",
+  # a topic can be a table with its own resources
+  { name = "Relative velocity", resource = [{ kind = "problem", title = "River crossing" }] },
+]
+resource = [                    # optional; kinds are those of :res
+  { kind = "notes", title = "Kinematics notes", url = "https://example.com/kinematics" },
+]
 ```
 
-`vestigator --check` validates the built-in presets: unique slug keys, names, and priorities.
+`vestigator --check` validates the built-in presets: unique slug keys, names, priorities, and
+resource kinds, titles and URLs.
 `vestigator --check my.toml` validates your own files. `cargo test` runs the same checks.
 
 ### Notes on sources
@@ -166,6 +177,15 @@ topics = ["Projectile motion"]  # optional
   units, and the units of the NMC NEET UG syllabus for Chemistry.
 - **CBSE 10 and 12** use the rationalised NCERT chapters, grouped into CBSE units. Languages,
   electives and commerce subjects are not included; add them with `:subject`.
+- **DSA** (`:exam new dsa "CP"`) runs from first loops to ICPC World Finals and past it, in five
+  tiers: Foundations, Core, Advanced, ICPC and Beyond. The tiers roughly match Codeforces ratings
+  below 1200, 1200–1700, 1700–2200, 2200–2600 and above 2600. Every chapter below Beyond
+  comes with a tutorial and problems. The tutorials come from the Competitive Programmer's
+  Handbook, cp-algorithms, the USACO Guide and Codeforces EDU. The problems come from CSES,
+  the AtCoder DP and Library practice contests, Library Checker, Codeforces and Kattis. Key
+  topics have their own problem. Use Lectures for learning the idea, Practice for solving the
+  problems and Revision for coming back to them. Priority A is core to its tier and D is niche.
+  The links were checked in December 2026.
 - Syllabi change from year to year, so check a preset against the current official syllabus
   before relying on it.
 

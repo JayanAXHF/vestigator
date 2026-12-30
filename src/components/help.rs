@@ -76,6 +76,10 @@ const COMMANDS: &[(&str, &str)] = &[
         "create an exam (see :presets)",
     ),
     (
+        "presets",
+        "pick a preset: start an exam or add it to this one",
+    ),
+    (
         "exam use|date|rename|merge|rm …",
         "switch, set date, rename, add a preset, delete; alone, opens E",
     ),
@@ -88,7 +92,7 @@ const COMMANDS: &[(&str, &str)] = &[
         "rename the selection, set its notes",
     ),
     (
-        "res <book|video|notes|dpp|link> <title> [url]",
+        "res <book|video|notes|dpp|link|problem> <title> [url]",
         "attach a resource",
     ),
     ("filter pri:a status:doing <words>", "filter the syllabus"),

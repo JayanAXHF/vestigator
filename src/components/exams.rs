@@ -1,9 +1,9 @@
 use crossterm::event::{KeyCode, KeyEvent};
 use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Layout, Margin, Rect};
+use ratatui::layout::{Constraint, Layout, Rect};
 use ratatui::style::Style;
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Clear, Paragraph, Widget};
+use ratatui::widgets::{Paragraph, Widget};
 
 use crate::action::{Action, ToastKind};
 use crate::clock::{self, fmt_day};
@@ -118,20 +118,7 @@ impl Component for ExamsComponent {
         let n = d.exams.len();
         // Padding, the label and a blank line, then the rows.
         let want = 4 + (n * ROW_HEIGHT).saturating_sub(1).max(1);
-        let w = area.width.saturating_sub(4).min(MAX_WIDTH);
-        let h = (want.min(u16::MAX as usize) as u16).min(area.height);
-        let rect = Rect::new(
-            area.x + (area.width - w) / 2,
-            area.y + (area.height - h) / 2,
-            w,
-            h,
-        );
-        // Blank a margin around the panel too, to set it off from the screen underneath.
-        let outer = rect.outer(Margin::new(2, 1)).intersection(area);
-        Clear.render(outer, buf);
-        buf.set_style(outer, Style::new().bg(t.background).fg(t.text));
-
-        let inner = ui::panel(buf, rect, t, Some(t.accent));
+        let inner = ui::popup(buf, area, t, MAX_WIDTH, want);
         let [head, _, list] = Layout::vertical([
             Constraint::Length(1),
             Constraint::Length(1),

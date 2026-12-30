@@ -13,7 +13,7 @@ use crate::clock::{fmt_day, parse_day};
 use crate::errors::{Result, bad};
 use crate::recur::Rule;
 use crate::revision::Method;
-use crate::syllabus::{Kind, Node, Preset, Priority, Status, Tree, slug};
+use crate::syllabus::{Kind, Node, Preset, PresetResource, Priority, Status, Tree, slug};
 
 pub use models::*;
 
@@ -1110,14 +1110,30 @@ fn insert_preset(tx: &rusqlite::Transaction, exam_id: i64, p: &Preset) -> Result
                     c.priority.as_deref(),
                     ci as i64,
                 )?;
+                insert_resources(tx, cid, &c.resources)?;
                 for (ti, t) in c.topics.iter().enumerate() {
-                    let tkey = format!("{ckey}/{}", slug(t));
-                    insert(Some(cid), Kind::Topic, &tkey, t, None, ti as i64)?;
+                    let tkey = format!("{ckey}/{}", slug(t.name()));
+                    let tid = insert(Some(cid), Kind::Topic, &tkey, t.name(), None, ti as i64)?;
+                    insert_resources(tx, tid, t.resources())?;
                 }
             }
         }
     }
     Ok(inserted)
+}
+
+fn insert_resources(
+    tx: &rusqlite::Transaction,
+    node_id: i64,
+    resources: &[PresetResource],
+) -> Result<()> {
+    for r in resources {
+        tx.execute(
+            "INSERT INTO resources (node_id, kind, title, url) VALUES (?1, ?2, ?3, ?4)",
+            params![node_id, r.kind, r.title, r.url],
+        )?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -1137,7 +1153,11 @@ mod tests {
         key = "kinematics"
         name = "Kinematics"
         priority = "A"
-        topics = ["Projectile motion", "Relative velocity"]
+        resource = [{ kind = "notes", title = "Kinematics notes", url = "https://example.com/k" }]
+        topics = [
+            "Projectile motion",
+            { name = "Relative velocity", resource = [{ kind = "problem", title = "River crossing" }] },
+        ]
         [[subject.unit.chapter]]
         key = "nlm"
         name = "Laws of Motion"
@@ -1162,9 +1182,21 @@ mod tests {
         assert_eq!(tree.children(Some(kin.id)).count(), 2);
         assert!(tree.by_key("phy/kinematics/projectile-motion").is_some());
         assert!(tree.by_key("phy/~mechanics").is_some());
-        // Merging the same preset again adds nothing.
+        // Chapter and topic resources land on their own nodes.
+        let res = db.resources(kin.id).unwrap();
+        assert_eq!(res.len(), 1);
+        assert_eq!(res[0].kind, "notes");
+        assert_eq!(res[0].url.as_deref(), Some("https://example.com/k"));
+        let rel = tree.by_key("phy/kinematics/relative-velocity").unwrap();
+        let res = db.resources(rel.id).unwrap();
+        assert_eq!(
+            (res[0].kind.as_str(), res[0].url.as_deref()),
+            ("problem", None)
+        );
+        // Merging the same preset again adds nothing, resources included.
         let p = Preset::parse_toml(PRESET).unwrap();
         assert_eq!(db.merge_preset(exam.id, &p).unwrap(), 0);
+        assert_eq!(db.exam_resources(exam.id).unwrap().len(), 2);
         // A second exam with the same name gets a distinct slug.
         let again = db.create_exam("JEE 2027", None, None).unwrap();
         assert_eq!(again.slug, "jee-2027-2");

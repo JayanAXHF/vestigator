@@ -1,0 +1,44 @@
+---
+source: tests/render.rs
+expression: "draw(&mut app, 130, 40)"
+---
+ vestigator  JEE 2027    1 today  2 syllabus  3 planner  4 habits  5 questions  6 revision  7 mocks  8 mistakes  9 stats
+
+ ▜▛▙     ▟▀▙ ▟▀▙
+ ▐▌▐▌▄▄▄  ▄▛ ▜▄▛                     JEE 2027
+ ▐▌▟▘    ▄ █ █ █                     22 Jan 2027  ·  5 Sundays and 38 sleeps left
+ ▀▀▘     ▝▀▘ ▝▀▘                     Losing 2h a day costs 76h before the exam.
+
+
+ ▌                       ▌
+ ▌ 30m                   ▌ PRESETS   6
+ ▌ studied · 3d streak   ▌                                                                                 sions due
+ ▌                       ▌   CBSE Class 10                                    49 chapters      cbse-10
+                         ▌   Mathematics, Science and Social Science by rationalised NCERT chapters. …
+ TODAY'S TASKS           ▌
+ 1 overdue               ▌ ▌ CBSE Class 12 (PCB)                              37 chapters  cbse-12-pcb
+ ☐ 09:00-10:00 Kinemati  ▌ ▌ Physics, Chemistry and Biology by rationalised NCERT chapters, grouped i…
+ ☐ Mock analysis         ▌                                                                                 gged this week
+ ☐ Formula sheet         ▌   CBSE Class 12 (PCM)                              37 chapters  cbse-12-pcm
+                         ▌   Physics, Chemistry and Mathematics by rationalised NCERT chapters, group…
+                         ▌
+                         ▌   DSA & Competitive Programming (Beginner → ICP…  160 chapters          dsa
+                         ▌   Data structures, algorithms and contest skills in five tiers: Foundation…
+                         ▌
+                         ▌   JEE Main & Advanced (PCM)                        80 chapters          jee
+                         ▌   Chapters of the NTA JEE Main syllabus, split the way most coaching mater…
+                         ▌
+                         ▌   NEET UG (PCB)                                    80 chapters         neet
+                         ▌   Physics by NCERT Class 11 and 12 chapters, Chemistry by the units of the…
+                         ▌
+                         ▌   Blank exam                                                         custom
+                         ▌   No subjects yet; add your own with A or :subject.
+ STUDY TIME   49h 32m i  ▌
+ Mon ■ ■ ■ ■ ■ ■ ■ ■ ■                                                                                     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ◆
+ Wed ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ Fri ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+     ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ Sun ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■ ■
+ PRESETS   ⏎ new exam  m add to this exam  q close                                                             30m today  ·  D-38

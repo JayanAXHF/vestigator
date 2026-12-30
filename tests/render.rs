@@ -139,3 +139,18 @@ fn exam_switcher_empty() {
     key(&mut app, KeyCode::Char('E'));
     insta::assert_snapshot!("exams_empty", draw(&mut app, 100, 24));
 }
+
+#[test]
+fn preset_picker() {
+    let mut app = app();
+    app.process(Action::Go(Mode::Dashboard));
+    app.process(Action::SubmitCommand("presets".into()));
+    key(&mut app, KeyCode::Char('j'));
+    insta::assert_snapshot!("presets", draw(&mut app, 130, 40));
+    // Scrolled to the blank exam at the bottom of a short terminal.
+    key(&mut app, KeyCode::Char('G'));
+    insta::assert_snapshot!("presets_small", draw(&mut app, 50, 12));
+    for (w, h) in [(1, 1), (5, 4), (12, 6), (30, 8)] {
+        draw(&mut app, w, h);
+    }
+}

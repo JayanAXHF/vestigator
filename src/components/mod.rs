@@ -6,6 +6,7 @@ pub mod help;
 pub mod mistakes;
 pub mod mocks;
 pub mod planner;
+pub mod presets;
 pub mod questions;
 pub mod revision;
 pub mod stats;

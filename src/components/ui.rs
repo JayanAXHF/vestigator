@@ -6,7 +6,7 @@ use ratatui::buffer::Buffer;
 use ratatui::layout::{Margin, Rect};
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Paragraph, Widget};
+use ratatui::widgets::{Clear, Paragraph, Widget};
 use time::{Date, Duration};
 
 use crate::theme::Theme;
@@ -81,6 +81,23 @@ pub fn panel(buf: &mut Buffer, area: Rect, theme: &Theme, accent: Option<Color>)
         stripe(buf, area, c);
     }
     pad(area, 2, 1)
+}
+
+/// A popup panel `width` × `height` (both clamped) centred in `area`, over a blanked margin
+/// that sets it off from the screen underneath; returns the padded inner area.
+pub fn popup(buf: &mut Buffer, area: Rect, theme: &Theme, width: u16, height: usize) -> Rect {
+    let w = area.width.saturating_sub(4).min(width);
+    let h = (height.min(u16::MAX as usize) as u16).min(area.height);
+    let rect = Rect::new(
+        area.x + (area.width - w) / 2,
+        area.y + (area.height - h) / 2,
+        w,
+        h,
+    );
+    let outer = rect.outer(Margin::new(2, 1)).intersection(area);
+    Clear.render(outer, buf);
+    buf.set_style(outer, Style::new().bg(theme.background).fg(theme.text));
+    panel(buf, rect, theme, Some(theme.accent))
 }
 
 /// Bucket `value` against `max` into heat levels 0..=4 (0 only for zero).

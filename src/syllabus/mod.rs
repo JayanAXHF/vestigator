@@ -49,7 +49,46 @@ pub struct PresetChapter {
     #[serde(default)]
     pub priority: Option<String>,
     #[serde(default)]
-    pub topics: Vec<String>,
+    pub topics: Vec<PresetTopic>,
+    #[serde(rename = "resource", default)]
+    pub resources: Vec<PresetResource>,
+}
+
+/// A topic is a bare name, or a table with its own resources:
+/// `{ name = "…", resource = [{ kind = "problem", title = "…", url = "…" }] }`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PresetTopic {
+    Name(String),
+    Full {
+        name: String,
+        #[serde(rename = "resource", default)]
+        resources: Vec<PresetResource>,
+    },
+}
+
+impl PresetTopic {
+    pub fn name(&self) -> &str {
+        match self {
+            Self::Name(name) | Self::Full { name, .. } => name,
+        }
+    }
+
+    pub fn resources(&self) -> &[PresetResource] {
+        match self {
+            Self::Name(_) => &[],
+            Self::Full { resources, .. } => resources,
+        }
+    }
+}
+
+/// A resource attached to a chapter or topic when the preset is installed.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PresetResource {
+    pub kind: String,
+    pub title: String,
+    #[serde(default)]
+    pub url: Option<String>,
 }
 
 impl Preset {
@@ -114,6 +153,37 @@ mod tests {
         for p in &presets {
             let problems = validate::validate(p);
             assert!(problems.is_empty(), "{}: {problems:?}", p.id);
+        }
+    }
+
+    #[test]
+    fn dsa_preset_is_well_formed() {
+        let p = find_builtin("dsa").expect("dsa preset");
+        for s in &p.subjects {
+            for c in s.units.iter().flat_map(|u| &u.chapters) {
+                let all = c
+                    .resources
+                    .iter()
+                    .chain(c.topics.iter().flat_map(|t| t.resources()));
+                for r in all.clone() {
+                    let url = r.url.as_deref().unwrap_or_default();
+                    assert!(url.starts_with("https://"), "{}/{}: {url:?}", s.key, c.key);
+                }
+                // The research tier may have reading only; every other chapter has
+                // something to learn from and something to solve.
+                if s.key == "beyond" {
+                    continue;
+                }
+                let has =
+                    |kinds: &[&str]| c.resources.iter().any(|r| kinds.contains(&r.kind.as_str()));
+                assert!(
+                    has(&["notes", "book", "video", "link"]),
+                    "{}/{}: nothing to read",
+                    s.key,
+                    c.key
+                );
+                assert!(has(&["problem"]), "{}/{}: no problems", s.key, c.key);
+            }
         }
     }
 }

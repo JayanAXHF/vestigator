@@ -223,8 +223,9 @@ pub fn parse(input: &str) -> Result<Command> {
         "rename" | "mv" => Command::Rename(rest(args)?),
         "note" | "notes" => Command::Note(rest(args).ok()),
         "res" | "resource" => {
-            let kind = arg(0)
-                .ok_or_else(|| bad("usage: res <book|video|notes|dpp|link> <title> [url]"))?;
+            let kind = arg(0).ok_or_else(|| {
+                bad("usage: res <book|video|notes|dpp|link|problem> <title> [url]")
+            })?;
             let mut words = args[1..].to_vec();
             let url = match words.last() {
                 Some(w) if w.starts_with("http://") || w.starts_with("https://") => words.pop(),

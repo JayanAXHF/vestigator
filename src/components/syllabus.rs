@@ -753,7 +753,7 @@ fn render_detail(area: Rect, buf: &mut Buffer, ctx: &AppContext, id: i64) {
         lines.push(ui::label("resources", t));
         for r in resources {
             let mut spans = vec![
-                Span::styled(format!("{:<6}", r.kind), Style::new().fg(t.accent)),
+                Span::styled(format!("{:<8}", r.kind), Style::new().fg(t.accent)),
                 Span::styled(r.title.clone(), t.base()),
             ];
             if let Some(url) = &r.url {

@@ -28,6 +28,7 @@ pub const RESOURCE_KINDS: &[(&str, &str)] = &[
     ("notes", "short notes"),
     ("dpp", "practice sheet"),
     ("link", "external link"),
+    ("problem", "judge problem / problem list"),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
